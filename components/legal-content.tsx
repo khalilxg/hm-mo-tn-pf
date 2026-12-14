@@ -51,12 +51,6 @@ export function ContactInfoSection() {
         </a>
       </p>
       <p>
-        Téléphone / WhatsApp :{" "}
-        <a href="tel:+21628888612" className="text-red-800 underline" dir="ltr">
-          +216 28 888 612
-        </a>
-      </p>
-      <p>
         Formulaire de contact :{" "}
         <a href="/#contact" className="text-red-800 underline">
           accessible depuis la page d'accueil
@@ -205,7 +199,6 @@ export function PrivacyPolicySection() {
       <SubSection title="1. Données collectées">
         <ul className="list-disc list-inside space-y-1">
           <li>nom et adresse e-mail (compte utilisateur, formulaire de contact) ;</li>
-          <li>numéro de téléphone (lorsqu'il est fourni volontairement, ex. WhatsApp) ;</li>
           <li>informations techniques de connexion (adresse IP, journaux d'accès) ;</li>
           <li>données nécessaires au support utilisateur (contenu des messages envoyés via le formulaire de contact).</li>
         </ul>
@@ -264,12 +257,6 @@ export function PrivacyPolicySection() {
           Email :{" "}
           <a href="mailto:contact@aibc.tn" className="text-red-800 underline">
             contact@aibc.tn
-          </a>
-        </p>
-        <p>
-          Téléphone / WhatsApp :{" "}
-          <a href="tel:+21628888612" className="text-red-800 underline" dir="ltr">
-            +216 28 888 612
           </a>
         </p>
         <p className="mt-1">

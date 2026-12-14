@@ -1,9 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { useState } from "react"
-import { ChevronDown } from "lucide-react"
-
 const faqs = [
   {
     question: "ما هي منصة مرشد القانوني التونسي؟",
@@ -28,7 +22,7 @@ const faqs = [
   {
     question: "ما هي خطط الاشتراك المتاحة؟",
     answer:
-      "خطة واحدة مبسطة: اشتراك سنوي بـ 94 دينارًا تونسيًا برسائل غير محدودة. بالإضافة إلى خطة مؤسسية مخصصة (نسخة خاصة/Instance) لمن يحتاج حلاً كاملاً لمؤسسته — تواصل معنا للتفاصيل والأسعار.",
+      "ثلاث صيغ: تجربة مجانية بـ 10 رسائل، واشتراك سنوي بـ 94 دينارًا تونسيًا برسائل غير محدودة، وخطة مؤسسية مخصصة (نسخة خاصة/Instance) لمن يحتاج حلاً كاملاً لمؤسسته — راسلنا عبر البريد للتفاصيل والأسعار.",
   },
   {
     question: "كيف يمكنني الدفع؟",
@@ -38,7 +32,7 @@ const faqs = [
   {
     question: "متى أحصل على بيانات الدخول؟",
     answer:
-      "بعد التحقق من إيصال الدفع، سيرسل الفريق بيانات الدخول إلى رقم هاتفك أو بريدك الإلكتروني.",
+      "بعد التحقق من إيصال الدفع، سيرسل الفريق بيانات الدخول إلى بريدك الإلكتروني.",
   },
   {
     question: "هل الأسعار المعلنة تشمل الأداء (TVA)؟",
@@ -63,75 +57,18 @@ const faqs = [
 ]
 
 export function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
   return (
-    <section 
-      id="faq" className="py-12 md:py-20 px-4 bg-background"
-    >
-      <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-16">
-          <motion.h2
-            className="text-4xl font-bold mb-4"
-            style={{ fontFamily: "var(--font-playfair)" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            الأسئلة الشائعة
-          </motion.h2>
-          <motion.p
-            className="text-xl max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            كل ما تريد أن تعرفه عن مرشد القانوني التونسي.
-          </motion.p>
+    <section className="stone">
+      <div className="wrap faq" id="faq">
+        <div className="rv">
+          <h2>أسئلة شائعة</h2>
         </div>
-
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              className="border border-border/20 rounded-lg bg-card/50 backdrop-blur-sm"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <button
-                className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-white/5 transition-colors rounded-lg"
-                onClick={() => toggleFAQ(index)}
-              >
-                <span className="text-lg font-medium text-white pr-4">{faq.question}</span>
-                <ChevronDown
-                  className={`h-5 w-5 text-gray-400 transition-transform flex-shrink-0 ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              <motion.div
-                initial={false}
-                animate={{
-                  height: openIndex === index ? "auto" : 0,
-                  opacity: openIndex === index ? 1 : 0,
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="overflow-hidden"
-              >
-                <div className="px-6 pb-4">
-                  <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
-                </div>
-              </motion.div>
-            </motion.div>
+        <div className="rv">
+          {faqs.map((f) => (
+            <details key={f.question}>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
           ))}
         </div>
       </div>

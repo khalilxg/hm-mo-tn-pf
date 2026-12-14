@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
+import "./morched-theme.css"
 import ClientLayout from "./ClientLayout"
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport = {
-  themeColor: "#990000",
+  themeColor: "#0e0b0b",
 }
 
 export default function RootLayout({
