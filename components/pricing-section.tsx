@@ -1,215 +1,123 @@
 "use client"
 
-import { useState, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Button } from "./ui/button"
-import { Check, ShoppingBag } from "lucide-react"
-import { handleFlouciStart } from "./hero-section-action"
-import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
+import { handleFlouciStart, handleFreeStart } from "./hero-section-action"
+import { SUBSCRIPTION_PRICE_MILLIMES, SUBSCRIPTION_PRICE_TND } from "@/lib/pricing"
 
+// Unchanged logic: Flouci payment with the 94 DT amount bound in.
 const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
 
-// Only two offers now: one flat yearly subscription, and the enterprise /
-// private-instance package (contact us). The previous 20 DT and 40 DT
-// monthly tiers were removed on request.
-const pricingPlans = [
-  {
-    name: "الاشتراك السنوي",
-    price: "94 دينار",
-    priceSuffix: "/ السنة",
-    description: "كل ما تحتاجه من مرشد القانوني التونسي، بسعر واحد وبسيط طوال السنة.",
-    features: [
-      "اشتراك لمدة 12 شهرًا كاملة",
-      "رسائل غير محدودة مع الذكاء الاصطناعي",
-      "الوصول إلى مكتبة المراجع والنصوص القانونية المتاحة على المنصة",
-    ],
-    popular: true,
-  },
-  {
-    name: "الخطة المؤسسية – حل خاص للمؤسسات",
-    price: "حل مخصص",
-    description: "احصل على نسختك الخاصة (Instance) — تواصل معنا لتفاصيل الأسعار والتنفيذ.",
-    features: [
-      "نسخة خاصة كاملة",
-      "نشر كصورة Docker",
-      "نطاق DNS خاص",
-      "علامة بيضاء 100%",
-      "إدارة المستخدمين والإذنات",
-      "تكامل API",
-      "تكامل روبوت المراسلة",
-      "تحكم كامل على مزود الذكاء الاصطناعي",
-      "أمان كامل على خوادمك",
-    ],
-    enterprise: true,
-  },
-]
+const REFUND_MAILTO =
+  "mailto:contact@aibc.tn?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%AC%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA"
+const ENTERPRISE_MAILTO =
+  "mailto:contact@aibc.tn?subject=%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9"
 
 export function PricingSection() {
-  const [showPaymentInfo, setShowPaymentInfo] = useState(true)
-  const [glow, setGlow] = useState(false)
-  const paymentSectionRef = useRef<HTMLDivElement | null>(null)
-
-  const handleSubscribeClick = (plan: typeof pricingPlans[number]) => {
-    if (plan.enterprise) {
-      window.location.href = "tel:+21628888612"
-      return
-    }
-
-    setShowPaymentInfo(true)
-    setTimeout(() => {
-      paymentSectionRef.current?.scrollIntoView({ behavior: "smooth" })
-      setGlow(true)
-      setTimeout(() => setGlow(false), 1800)
-    }, 200)
-  }
-
   return (
-    <section
-      id="pricing"
-      className="py-10 md:py-16 px-4 bg-gradient-to-b from-red-700 to-red-900 min-h-screen text-white relative"
-    >
-      {/* Left side, stacked just above the donation button
-          (components/donation-button.tsx, bottom-6 left-6, ~64px tall).
-          Buys the 94 DT/year pack directly — replaces the old "call us"
-          phone button. */}
-      <form action={subscribeWithAmount} className="fixed bottom-36 left-6 z-40">
-        <button
-          type="submit"
-          aria-label="اشترِ باقة مرشد — 94 دينار / سنة"
-          className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-full bg-white text-red-600 shadow-xl transition transform hover:scale-110 hover:bg-red-100"
-        >
-          <span className="text-xs font-extrabold leading-none">شراء</span>
-          <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </form>
+    <section>
+      <div className="wrap">
+        <p className="manifesto rv" id="pricing">
+          قوة القانون، مع ذكاء اصطناعي <b>يفهمك ويدعمك ويوفر عليك ساعات العمل</b>. لأن مستقبلك يستحق أفضل الأدوات وأسرع
+          الحلول، أنشأنا مرشد القانوني التونسي من أجلك.
+        </p>
 
-      <div className="text-center text-2xl md:text-3xl font-extrabold mb-12 leading-relaxed">
-        قوة القانون … مع ذكاء اصطناعي يفهمك ويدعمك ويوفر عليك ساعات العمل.
-        <br /> لأن مستقبلك يستحق أفضل الأدوات وأسرع الحلول.
-        <br /> لهذا أنشأنا مرشد القانوني التونسي من أجلك.
-      </div>
+        <div className="plans rv">
+          {/* Free trial — handleFreeStart (SSO, 10 messages) */}
+          <div className="plan">
+            <span className="tag">للتجربة</span>
+            <h3>تجربة الطلبة</h3>
+            <div className="price">مجانًا</div>
+            <p className="vat">بدون دفع وبدون التزام</p>
+            <ul>
+              <li>10 رسائل مع مرشد</li>
+              <li>مساحة القانون مباشرة</li>
+              <li>لاكتشاف المنصة قبل الاشتراك</li>
+            </ul>
+            <form action={handleFreeStart} className="plan-form">
+              <button type="submit" className="btn btn-ghost">
+                ابدأ التجربة المجانية
+              </button>
+            </form>
+          </div>
 
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-          {pricingPlans.map((plan, index) => (
-            <motion.div
-              key={index}
-              className={`
-                relative flex h-full flex-col rounded-2xl p-8 shadow-xl border border-white/20
-                backdrop-blur-xl bg-white/10 hover:bg-white/20 transition
-                ${plan.popular ? "shadow-red-300/40 border-white" : ""}
-                ${plan.enterprise ? "shadow-yellow-300/40 border-yellow-400" : ""}
-              `}
-              whileHover={{ scale: 1.04 }}
-            >
-              {plan.popular && (
-                <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded">
-                  العرض الوحيد
-                </div>
-              )}
-              <div className="flex-1">
-                <h3 className="text-3xl font-bold mb-3">{plan.name}</h3>
-                <div className="text-4xl font-extrabold mb-1">
-                  {plan.price}
-                  {plan.priceSuffix && (
-                    <span className="text-lg font-semibold opacity-70"> {plan.priceSuffix}</span>
-                  )}
-                </div>
-                {!plan.enterprise && (
-                  <p className="text-xs text-white/60 mb-4">
-                    السعر بالدينار التونسي (TND) شامل الأداء على القيمة المضافة (TVA)
-                  </p>
-                )}
-                {plan.enterprise && <div className="mb-4" />}
-                <p className="opacity-80 mb-6 leading-relaxed">{plan.description}</p>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((f, i) => (
-                    <li key={i} className="flex items-center gap-2 opacity-90">
-                      <Check className="w-5 h-5 text-white" /> {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* Yearly plan — handleFlouciStart(94000) */}
+          <div className="plan main">
+            <span className="tag">العرض الأكثر اختيارًا</span>
+            <h3>الاشتراك السنوي</h3>
+            <div className="price">
+              {SUBSCRIPTION_PRICE_TND} <small>دينار / السنة</small>
+            </div>
+            <p className="vat">السعر بالدينار التونسي (TND) شامل الأداء على القيمة المضافة (TVA)</p>
+            <ul>
+              <li>اشتراك لمدة 12 شهرًا كاملة</li>
+              <li>رسائل غير محدودة مع الذكاء الاصطناعي</li>
+              <li>الوصول إلى مكتبة المراجع والنصوص القانونية المتاحة على المنصة</li>
+            </ul>
+            <form action={subscribeWithAmount} className="plan-form">
+              <button type="submit" className="btn btn-primary">
+                اشترك الآن عبر Flouci <span className="arrow">←</span>
+              </button>
+            </form>
+          </div>
 
-              {plan.enterprise ? (
-                <Button
-                  className="mt-auto w-full bg-white text-red-700 font-extrabold py-3 rounded-xl hover:bg-red-100"
-                  onClick={() => handleSubscribeClick(plan)}
-                >
-                  اتصل بنا الآن — أو اطلب نسختك الخاصة
-                </Button>
-              ) : (
-                /* Flouci payment button — server action via form */
-                <form action={subscribeWithAmount}>
-                  <Button
-                    type="submit"
-                    className="mt-auto w-full bg-white text-red-700 font-extrabold py-3 rounded-xl hover:bg-red-100"
-                  >
-                    اشترك الآن — 94 دينار / سنة
-                  </Button>
-                </form>
-              )}
-            </motion.div>
-          ))}
+          {/* Enterprise — contact by email only */}
+          <div className="plan">
+            <span className="tag">للمؤسسات</span>
+            <h3>الخطة المؤسسية</h3>
+            <div className="price" style={{ fontSize: 34 }}>
+              حل مخصص
+            </div>
+            <p className="vat">احصل على نسختك الخاصة (Instance) — تواصل معنا لتفاصيل الأسعار والتنفيذ.</p>
+            <ul>
+              <li>نسخة خاصة كاملة، نشر كصورة Docker</li>
+              <li>نطاق DNS خاص وعلامة بيضاء 100%</li>
+              <li>إدارة المستخدمين والأذونات</li>
+              <li>تكامل API وروبوت المراسلة</li>
+              <li>تحكم كامل على مزود الذكاء الاصطناعي</li>
+              <li>أمان كامل على خوادمك</li>
+            </ul>
+            <a href={ENTERPRISE_MAILTO} className="btn btn-ghost">
+              اطلب نسختك الخاصة
+            </a>
+          </div>
         </div>
 
-        <p className="text-center text-sm text-white/70 mt-8 max-w-2xl mx-auto leading-relaxed">
-          تحتاج عرضًا أكبر أو تخصيصًا خاصًا بمؤسستك؟{" "}
-          <a href="tel:+21628888612" className="underline font-semibold hover:text-white">
-            اتصل بنا
-          </a>{" "}
-          للحصول على نسختك الخاصة (Instance) وتفاصيل الأسعار.
+        <div className="pay rv">
+          <div>
+            <h3>الدفع الإلكتروني عبر Flouci</h3>
+            <p>
+              انقر على «اشترك الآن» وسيتم توجيهك بأمان إلى صفحة دفع Flouci. بعد إتمام الدفع ستحصل على الوصول إلى المنصة.
+            </p>
+            <p>
+              لاسترجاع المصاريف في حال الدفع الخطأ، اضغط على «طلب استرجاع المبلغ» وراسلنا على{" "}
+              <span className="ltr">contact@aibc.tn</span>. الرجاء الاطلاع على{" "}
+              <a href="/cgv">الشروط العامة للبيع</a> قبل إرسال الطلب.
+            </p>
+          </div>
+          <div className="actions">
+            <a href={REFUND_MAILTO} className="btn btn-ghost">
+              طلب استرجاع المبلغ
+            </a>
+          </div>
+        </div>
+        <p className="note">
+          جميع الأسعار المعروضة معلنة بالدينار التونسي (TND) وتشمل الأداء على القيمة المضافة (TVA) المعمول به قانونيًا في
+          تونس. أي عملية شراء إضافية خارج نطاق الباقة المشترَك فيها (مثل رسائل إضافية أو خدمات تكميلية) تخضع للـ TVA بشكل
+          منفصل وتُضاف إلى السعر المعلن وقت الشراء.
         </p>
       </div>
 
-      <div className="max-w-3xl mx-auto mt-8 px-2">
-        <p className="text-center text-xs md:text-sm text-white/60 leading-relaxed">
-          جميع الأسعار المعروضة أعلاه معلنة بالدينار التونسي (TND) وتشمل الأداء على القيمة المضافة (TVA) المعمول
-          به قانونيًا في تونس. أي عملية شراء إضافية خارج نطاق الباقة المشترَك فيها (مثل رسائل إضافية أو خدمات
-          تكميلية) تخضع للـ TVA بشكل منفصل وتُضاف إلى السعر المعلن وقت الشراء.
-        </p>
+      {/* Floating "buy" button — same server action as before (bottom-left on desktop, bottom bar on mobile) */}
+      <div className="float" id="float-actions">
+        <form action={subscribeWithAmount}>
+          <button type="submit" className="fab buy" aria-label="اشترِ باقة مرشد — 94 دينار / سنة">
+            <span>شراء</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M6 7h12l-1 13H7L6 7Z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+        </form>
       </div>
-
-      <AnimatePresence>
-        {showPaymentInfo && (
-          <motion.div
-            ref={paymentSectionRef}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`
-              mt-16 max-w-3xl mx-auto transition
-              ${glow ? "ring-4 ring-red-400 ring-opacity-60" : ""}
-            `}
-          >
-            <div className="space-y-6">
-              <div className="relative rounded-2xl border border-red-500/40 bg-red-500/10 px-6 py-6 text-center overflow-hidden">
-                <div className="absolute inset-0 bg-red-500/20 blur-2xl opacity-40 pointer-events-none" />
-                <div className="relative space-y-3">
-                  <p className="text-lg font-semibold text-white mb-2">
-                    الدفع الإلكتروني عبر Flouci
-                  </p>
-                  <p className="text-sm text-gray-200 leading-relaxed">
-                    انقر على "اشترك الآن" – سيتم توجيهك بأمان إلى صفحة دفع Flouci. بعد إتمام الدفع ستحصل على الوصول إلى المنصة.
-                  </p>
-                  <p className="text-xs text-gray-300 mt-2 leading-relaxed">
-                    لاسترجاع المصاريف في حال الدفع الخطأ، الرجاء الضغط على زر "طلب استرجاع المبلغ" أدناه ومراسلتنا.
-                    الرجاء التحقق من "mentions legales" أسفل هذه الصفحة قبل إرسال الطلب.
-                  </p>
-                  <div className="space-y-1 text-sm">
-                    <p className="text-white font-medium">📱 WhatsApp: +216 28 888 612</p>
-                    <p className="text-white font-medium">✉️ Email: contact@aibc.tn</p>
-                    <div className="mt-3">
-                      <a href="mailto:contact@aibc.tn?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA" className="inline-block">
-                        <button className="bg-white text-red-700 font-extrabold py-2 px-4 rounded-lg">طلب استرجاع المبلغ</button>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }

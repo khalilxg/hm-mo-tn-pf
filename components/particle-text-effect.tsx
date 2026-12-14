@@ -123,11 +123,25 @@ class Particle {
 
 interface ParticleTextEffectProps {
   words?: string[]
+  /** Motion-blur trail colour. Default is the original rgba(204, 0, 0, 0.1). */
+  trailColor?: string
+  /** Canvas background. Default is the original #1a0000. */
+  background?: string
+  /** Font family for the lettering. Default is the original Arial. */
+  fontFamily?: string
+  /** Max font size in px (shrinks to fit narrow screens). Default is the original 100. */
+  fontSize?: number
 }
 
 const DEFAULT_WORDS = ["مرشد", "قانون تونس", "تونس", "قانون"]
 
-export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffectProps) {
+export function ParticleTextEffect({
+  words = DEFAULT_WORDS,
+  trailColor = "rgba(204, 0, 0, 0.1)",
+  background = "#1a0000",
+  fontFamily = "Arial",
+  fontSize = 100,
+}: ParticleTextEffectProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<number>()
   const particlesRef = useRef<Particle[]>([])
@@ -167,7 +181,14 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
 
     // Draw text
     offscreenCtx.fillStyle = "white"
-    offscreenCtx.font = "bold 100px Arial"
+    let size = fontSize
+    offscreenCtx.font = `bold ${size}px ${fontFamily}`
+    // Keep every word inside the canvas on narrow (mobile) screens
+    const fit = (canvas.width * 0.84) / offscreenCtx.measureText(word).width
+    if (fit < 1) {
+      size = Math.floor(size * fit)
+      offscreenCtx.font = `bold ${size}px ${fontFamily}`
+    }
     offscreenCtx.textAlign = "center"
     offscreenCtx.textBaseline = "middle"
     offscreenCtx.fillText(word, canvas.width / 2, canvas.height / 3)
@@ -260,7 +281,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     const particles = particlesRef.current
 
     // Background with motion blur
-    ctx.fillStyle = "rgba(204, 0, 0, 0.1)"
+    ctx.fillStyle = trailColor
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
     // Update and draw particles
@@ -375,7 +396,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
 
   return (
     <div className="w-full h-full absolute inset-0">
-      <canvas ref={canvasRef} className="w-full h-full" style={{ background: "#1a0000", zIndex: 10 }} />
+      <canvas ref={canvasRef} className="w-full h-full" style={{ background, zIndex: 10 }} />
     </div>
   )
 }

@@ -1,105 +1,98 @@
 'use client'
 
-import { ArrowUpRight, Zap, GraduationCap, Building2, Languages } from "lucide-react"
 import { ParticleTextEffect } from "./particle-text-effect"
-import { InfiniteSlider } from "./ui/infinite-slider"
-import { ProgressiveBlur } from "./ui/progressive-blur"
 import { TunisiaMotif } from "./ui/tunisia-motif"
-import {
-  handleFreeStart,
-  handleFlouciStart,
-  handleEnterpriseStart,
-} from "./hero-section-action"
+import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
 import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 
+// Unchanged logic: same server actions and same amount binding as before.
 const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
 
-// Same dark tone as the canvas's own inline background (particle-text-effect.tsx)
-// so there's no visible "flash"/color mismatch while the canvas mounts on refresh.
-const PARTICLE_BG = "#1a0000"
+const FLAG_RED = "#E70013" // Tunisian flag red
 
 export function HeroSection() {
   return (
-    <section className="pt-14 pb-10 md:py-20 px-4 relative overflow-hidden min-h-screen flex flex-col justify-between">
-      <TunisiaMotif className="absolute top-6 right-6 w-40 h-40 text-white pointer-events-none hidden md:block" opacity={0.05} />
-      <TunisiaMotif className="absolute bottom-10 left-6 w-32 h-32 text-white pointer-events-none hidden md:block rotate-12" opacity={0.04} />
-
-      {/* Full-bleed (edge-to-edge, cancels the section's own px-4) reserved
-          box for the particle animation — sized generously so the canvas's
-          fixed 100px lettering has room to render at full size instead of
-          being cramped, and its background matches the canvas's own so a
-          refresh never shows a mismatched flash/blink before particles draw. */}
-      <div
-        className="flex items-start justify-center pt-16 relative -mx-4"
-        style={{ minHeight: 'clamp(460px, 80vw, 720px)', backgroundColor: PARTICLE_BG }}
-      >
-        <ParticleTextEffect words={["مرشد", "قانون", "تونس", "قانون"]} />
+    <>
+      <div className="hero" id="hero">
+        <ParticleTextEffect
+          words={["مرشد", "قانون", "تونس", "قانون"]}
+          trailColor="rgba(231, 0, 19, 0.12)"
+          background={FLAG_RED}
+          fontFamily='"IBM Plex Sans Arabic", Arial'
+          fontSize={150}
+        />
+        {/* Flag emblem (crescent and star) behind the lettering */}
+        <TunisiaMotif className="emblem" opacity={0.1} />
+        <div className="sheen" aria-hidden="true" />
+        <div className="caption">
+          <div className="wrap">
+            <p>
+              <span className="rule" />
+              مرشد — رفيقك الذكي لفهم القانون التونسي ومراجعته، للطلبة والباحثين والمؤسسات.
+            </p>
+            <a className="by" href="https://web.aibc.tn" target="_blank" rel="noopener noreferrer">
+              web.aibc.tn ↗
+            </a>
+          </div>
+        </div>
+        <span className="scroll" />
+        <span className="edge" />
       </div>
 
-      <div className="container mx-auto text-center relative z-10 pb-8 pt-10 md:pt-14">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col items-center justify-center text-center px-4">
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-4 max-w-3xl leading-relaxed">
-              مرشد — رفيقك الذكي لفهم القانون التونسي ومراجعته.
-            </h2>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <p className="text-sm md:text-base font-medium text-gray-200">
-                للـطلبة والباحثين في القانون التونسي
+      <section>
+        <div className="wrap">
+          <div className="intro">
+            <h1 className="rv">المعرفة القانونية التونسية، في متناولكم خلال ثوانٍ.</h1>
+            <div className="rv">
+              <p className="lead">
+                مرشد منصة مساعد قانوني ذكي تتيح الوصول إلى أكثر من 5000 وثيقة قانونية تونسية، وتقدّم شروحًا منظمة مع
+                مصادرها، لتسهيل المراجعة والبحث والتحضير للامتحانات.
               </p>
+              <div className="actions">
+                {/* Existing subscribers see their workspace first */}
+                <a href="https://loi.morched.tn/workspace/loi" className="btn btn-primary">
+                  الدخول إلى منصتك <span className="arrow">←</span>
+                </a>
+                {/* Paid subscription — single yearly plan (Flouci) */}
+                <form action={subscribeWithAmount}>
+                  <button type="submit" className="btn btn-ghost">
+                    اشترك — 94 دينار / سنة
+                  </button>
+                </form>
+                {/* Student test view — free, 10-message trial (SSO) */}
+                <form action={handleFreeStart}>
+                  <button type="submit" className="btn btn-ghost">
+                    تجربة 10 رسائل مجانًا
+                  </button>
+                </form>
+              </div>
+              <p className="hint">تجربة الطلبة: 10 رسائل فقط · المشتركون: رسائل غير محدودة طوال السنة</p>
+              <span className="lang">
+                <i />
+                اطرح سؤالك بالعربية حول درس أو مفهوم أو نص قانوني تونسي.
+              </span>
             </div>
           </div>
-
-          {/* Simple, visible reminder: chat with Morched uses Arabic script,
-              not Latin. */}
-          <div dir="rtl" className="mt-4 flex items-center justify-center gap-1.5 text-yellow-200/90">
-            <Languages className="w-4 h-4 shrink-0" />
-            <p className="text-xs md:text-sm font-medium">
-              اطرح سؤالك بالعربية حول درس أو مفهوم أو نص قانوني تونسي.
-            </p>
+          <div className="figures rv">
+            <div>
+              <b data-count="5000" data-prefix="+">+5000</b>
+              <span>وثيقة قانونية تونسية</span>
+            </div>
+            <div>
+              <b data-count="94">94</b>
+              <span>دينار سنويًا، رسائل غير محدودة</span>
+            </div>
+            <div>
+              <b data-count="100" data-suffix="%">100%</b>
+              <span>علامة بيضاء للمؤسسات</span>
+            </div>
+            <div>
+              <b>24/7</b>
+              <span>متاح على كل الأجهزة</span>
+            </div>
           </div>
-
-          <div className="flex flex-col items-center gap-5 mt-5">
-            {/* Existing subscribers should see their workspace first. */}
-            <a
-              href="https://loi.morched.tn/workspace/loi"
-              className="inline-flex items-center gap-3 rounded-md border-2 border-yellow-300 bg-yellow-300 px-8 py-3 font-bold text-base text-red-950 shadow-[0_8px_28px_rgba(250,204,21,0.28)] transition-transform duration-150 hover:scale-105 hover:bg-yellow-200 active:scale-95"
-            >
-              <ArrowUpRight className="w-5 h-5" />
-              <span>الدخول إلى منصتك</span>
-            </a>
-
-            {/* Paid subscription — single yearly plan */}
-            <form action={subscribeWithAmount}>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-2.5 font-bold text-base text-white transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-95"
-              >
-                <Zap className="w-4 h-4 fill-current text-yellow-300" />
-                <span>94 دينار / سنة عبر Flouci — اشترك</span>
-              </button>
-            </form>
-
-            {/* Student test view — free, 10-message trial */}
-            <form action={handleFreeStart}>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 border-b border-white/70 pb-0.5 font-medium text-sm text-white/90 transition-colors duration-150 hover:border-white hover:text-white active:scale-95"
-              >
-                <GraduationCap className="w-4 h-4" />
-                <span>تجربة 10 رسائل مجانًا</span>
-              </button>
-            </form>
-          </div>
-
-          <p className="text-xs text-gray-400 mt-2 text-center">
-            تجربة الطلبة: 10 رسائل فقط &nbsp;·&nbsp; المشتركون: رسائل غير محدودة طوال السنة
-          </p>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

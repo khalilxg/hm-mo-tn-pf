@@ -1,10 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Mail, Phone, MessageCircle, Send, CheckCircle2 } from "lucide-react"
-import { Input } from "./ui/input"
-import { Textarea } from "./ui/textarea"
-import { Button } from "./ui/button"
 
 interface FormState {
   name: string
@@ -75,133 +71,40 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" dir="rtl" className="py-10 md:py-16 px-4 bg-background">
-      <div className="container mx-auto max-w-5xl">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-3">اتصل بنا</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            لديك سؤال أو تحتاج مساعدة؟ راسلنا عبر النموذج أدناه أو تواصل معنا مباشرة.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-          {/* Contact form */}
-          <form
-            onSubmit={handleSubmit}
-            className="md:col-span-3 bg-card border border-border rounded-2xl p-6 md:p-8 space-y-4 shadow-sm"
-            noValidate
-          >
-            <div>
-              <label htmlFor="contact-name" className="block text-sm font-medium mb-1">
-                الاسم الكامل
-              </label>
-              <Input
-                id="contact-name"
-                name="name"
-                value={values.name}
-                onChange={handleChange("name")}
-                placeholder="اسمك"
-                aria-invalid={!!errors.name}
-              />
-              {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="contact-email" className="block text-sm font-medium mb-1">
-                البريد الإلكتروني
-              </label>
-              <Input
-                id="contact-email"
-                name="email"
-                type="email"
-                value={values.email}
-                onChange={handleChange("email")}
-                placeholder="you@example.com"
-                aria-invalid={!!errors.email}
-              />
-              {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="contact-message" className="block text-sm font-medium mb-1">
-                رسالتك
-              </label>
-              <Textarea
-                id="contact-message"
-                name="message"
-                value={values.message}
-                onChange={handleChange("message")}
-                placeholder="اكتب رسالتك هنا..."
-                rows={5}
-                aria-invalid={!!errors.message}
-              />
-              {errors.message && <p className="text-destructive text-xs mt-1">{errors.message}</p>}
-            </div>
-
-            <Button type="submit" disabled={status === "submitting"} className="w-full flex items-center justify-center gap-2">
-              {status === "submitting" ? (
-                "جاري الإرسال..."
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  إرسال الرسالة
-                </>
-              )}
-            </Button>
-
-            {status === "sent" && (
-              <p className="flex items-center gap-2 text-green-600 text-sm">
-                <CheckCircle2 className="w-4 h-4" />
-                تم إرسال رسالتك بنجاح، سنتواصل معك قريباً.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="text-destructive text-sm">حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.</p>
-            )}
-          </form>
-
-          {/* Direct contact details */}
-          <div className="md:col-span-2 space-y-4">
-            <a
-              href="mailto:contact@aibc.tn"
-              className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:bg-muted transition-colors"
-            >
-              <Mail className="w-5 h-5 shrink-0" />
-              <div>
-                <p className="font-medium">البريد الإلكتروني</p>
-                <p className="text-sm text-muted-foreground">contact@aibc.tn</p>
-              </div>
-            </a>
-
-            <a
-              href="tel:+21628888612"
-              className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:bg-muted transition-colors"
-            >
-              <Phone className="w-5 h-5 shrink-0" />
-              <div>
-                <p className="font-medium">الهاتف</p>
-                <p className="text-sm text-muted-foreground" dir="ltr">
-                  +216 28 888 612
-                </p>
-              </div>
-            </a>
-
-            <a
-              href="https://wa.me/21628888612?text=مرحبا%20أريد%20التواصل"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:bg-muted transition-colors"
-            >
-              <MessageCircle className="w-5 h-5 shrink-0" />
-              <div>
-                <p className="font-medium">واتساب</p>
-                <p className="text-sm text-muted-foreground" dir="ltr">
-                  +216 28 888 612
-                </p>
-              </div>
+    <section>
+      <div className="wrap contact" id="contact">
+        <div className="rv">
+          <h2>اتصل بنا</h2>
+          <p style={{ color: "var(--ink-2)" }}>لديك سؤال أو تحتاج مساعدة؟ راسلنا عبر النموذج أو مباشرة عبر البريد الإلكتروني.</p>
+          <div className="mail">
+            <a href="mailto:contact@aibc.tn" className="ltr">
+              contact@aibc.tn
             </a>
           </div>
+          <p style={{ color: "var(--ink-2)", fontSize: 15, marginTop: 8 }}>AIBC SARL — Pépinière de l&apos;ISTC، برج السدرية 8020، تونس</p>
         </div>
+        <form onSubmit={handleSubmit} className="rv" noValidate>
+          <label htmlFor="contact-name">
+            الاسم الكامل
+            <input id="contact-name" name="name" value={values.name} onChange={handleChange("name")} placeholder="اسمك" autoComplete="name" aria-invalid={!!errors.name} />
+          </label>
+          {errors.name && <p className="err">{errors.name}</p>}
+          <label htmlFor="contact-email">
+            البريد الإلكتروني
+            <input id="contact-email" name="email" type="email" dir="ltr" style={{ textAlign: "right" }} value={values.email} onChange={handleChange("email")} placeholder="you@example.com" autoComplete="email" aria-invalid={!!errors.email} />
+          </label>
+          {errors.email && <p className="err">{errors.email}</p>}
+          <label htmlFor="contact-message">
+            رسالتك
+            <textarea id="contact-message" name="message" value={values.message} onChange={handleChange("message")} placeholder="اكتب رسالتك هنا..." rows={5} aria-invalid={!!errors.message} />
+          </label>
+          {errors.message && <p className="err">{errors.message}</p>}
+          <button type="submit" disabled={status === "submitting"} className="btn btn-primary">
+            {status === "submitting" ? "جاري الإرسال..." : <>إرسال الرسالة <span className="arrow">←</span></>}
+          </button>
+          {status === "sent" && <p className="sent">تم إرسال رسالتك بنجاح، سنتواصل معك قريباً.</p>}
+          {status === "error" && <p className="err">حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.</p>}
+        </form>
       </div>
     </section>
   )
