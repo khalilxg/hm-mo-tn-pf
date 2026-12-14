@@ -367,3 +367,16 @@ html:has(.mz) body { background: #fff; }
 .mz .bar b { color: #E70013; }
 .mz .bar a { color: #111; }
 
+
+/* ---- AIBC link ---- */
+.mz .aibc { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px 6px 16px; border: 1px solid #ffffff2e; border-radius: 999px; color: #cfcfcf; text-decoration: none; font-size: 13px; direction: ltr; transition: border-color .3s, background .3s, color .3s; }
+.mz .aibc i { width: 7px; height: 7px; border-radius: 50%; background: #E70013; box-shadow: 0 0 0 0 #E7001380; animation: aibcpulse 2.4s infinite; }
+.mz .aibc b { color: #fff; font-weight: 600; letter-spacing: .02em; }
+.mz .aibc span.go { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #111; font-size: 14px; transition: transform .3s, background .3s, color .3s; }
+.mz .aibc:hover { border-color: #E70013; background: #E700131a; color: #fff; }
+.mz .aibc:hover span.go { background: #E70013; color: #fff; transform: rotate(45deg); }
+@keyframes aibcpulse { 70% { box-shadow: 0 0 0 8px #E7001300; } 100% { box-shadow: 0 0 0 0 #E7001300; } }
+.mz .hero .caption a.by { pointer-events: auto; color: #fff; text-decoration: none; font-size: 14px; opacity: .85; border-bottom: 1px solid #ffffff66; padding-bottom: 2px; transition: opacity .2s, border-color .2s; direction: ltr; }
+.mz .hero .caption a.by:hover { opacity: 1; border-color: #fff; }
+
+.mz footer .legal { align-items: center; }

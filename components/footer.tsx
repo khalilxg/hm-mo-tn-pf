@@ -57,11 +57,13 @@ export function Footer() {
           </div>
           <div className="legal">
             <span>
-              &copy; 2026 مرشد قانون. جميع الحقوق محفوظة. <span className="ltr">Powered by AIBC</span>
+              &copy; 2026 مرشد قانون. جميع الحقوق محفوظة.
             </span>
-            <span>
-              تأثير التمرير: <a href="https://github.com/pixelcog/parallax.js">parallax.js</a> (MIT)
-            </span>
+            <a className="aibc" href="https://web.aibc.tn" target="_blank" rel="noopener noreferrer">
+              <i />
+              Made by <b>AIBC</b>
+              <span className="go" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </footer>

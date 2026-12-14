@@ -30,7 +30,9 @@ export function HeroSection() {
               <span className="rule" />
               مرشد — رفيقك الذكي لفهم القانون التونسي ومراجعته، للطلبة والباحثين والمؤسسات.
             </p>
-            <small>AIBC SARL · تونس</small>
+            <a className="by" href="https://web.aibc.tn" target="_blank" rel="noopener noreferrer">
+              web.aibc.tn ↗
+            </a>
           </div>
         </div>
         <span className="scroll" />
