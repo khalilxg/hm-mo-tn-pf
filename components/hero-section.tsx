@@ -8,7 +8,7 @@ import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 // Unchanged logic: same server actions and same amount binding as before.
 const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
 
-const NIGHT = "#0e0b0b"
+const FLAG_RED = "#E70013" // Tunisian flag red
 
 export function HeroSection() {
   return (
@@ -16,13 +16,14 @@ export function HeroSection() {
       <div className="hero" id="hero">
         <ParticleTextEffect
           words={["مرشد", "قانون", "تونس", "قانون"]}
-          trailColor="rgba(14, 11, 11, 0.14)"
-          background={NIGHT}
+          trailColor="rgba(231, 0, 19, 0.12)"
+          background={FLAG_RED}
           fontFamily='"IBM Plex Sans Arabic", Arial'
           fontSize={150}
         />
-        <TunisiaMotif className="motif m1" opacity={0.06} />
-        <TunisiaMotif className="motif m2" opacity={0.05} />
+        {/* Flag emblem (crescent and star) behind the lettering */}
+        <TunisiaMotif className="emblem" opacity={0.1} />
+        <div className="sheen" aria-hidden="true" />
         <div className="caption">
           <div className="wrap">
             <p>
@@ -33,6 +34,7 @@ export function HeroSection() {
           </div>
         </div>
         <span className="scroll" />
+        <span className="edge" />
       </div>
 
       <section>
