@@ -359,9 +359,6 @@ html:has(.mz) body { background: #fff; }
 .mz .top:not(.solid) .logo img { filter: brightness(0) invert(1); }
 .mz .top:not(.solid) .cta:hover { background: #fff; color: #E70013; border-color: #fff; }
 .mz .hero .caption p { text-shadow: 0 2px 18px rgba(120,0,10,.55); }
-.mz .bar { background: #fff; color: #4a4a4d; border-bottom: 1px solid #f0d0d3; }
-.mz .bar b { color: #E70013; }
-.mz .bar a { color: #111; }
 
 
 /* ---- AIBC link ---- */
