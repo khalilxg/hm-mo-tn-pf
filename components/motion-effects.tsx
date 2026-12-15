@@ -69,5 +69,83 @@ export function MotionEffects() {
     }
   }, [])
 
-  return null
+  // Depth: [data-depth] elements drift against their section, the hero animation
+  // sinks and its caption fades, a red bar shows reading progress, feature cards tilt.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".mz [data-depth]"))
+    const hero = document.getElementById("hero")
+    const heroCanvas = hero?.querySelector<HTMLElement>("canvas") ?? null
+    const heroCap = hero?.querySelector<HTMLElement>(".caption") ?? null
+    const bar = document.getElementById("scroll-progress")
+    let ticking = false
+
+    const frame = () => {
+      ticking = false
+      const vh = window.innerHeight
+      const y = window.scrollY
+      for (const el of els) {
+        const host = el.parentElement
+        if (!host) continue
+        const r = host.getBoundingClientRect()
+        if (r.bottom < -200 || r.top > vh + 200) continue
+        const c = r.top + r.height / 2 - vh / 2
+        el.style.transform = `translate3d(0,${(c * parseFloat(el.dataset.depth || "0")).toFixed(1)}px,0)`
+      }
+      if (hero) {
+        const h = hero.offsetHeight
+        if (y < h) {
+          if (heroCanvas) heroCanvas.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0) scale(${(1 + (y / h) * 0.08).toFixed(3)})`
+          if (heroCap) {
+            heroCap.style.transform = `translate3d(0,${(y * 0.2).toFixed(1)}px,0)`
+            heroCap.style.opacity = Math.max(0, 1 - y / (h * 0.6)).toFixed(3)
+          }
+        }
+      }
+      if (bar) {
+        const max = document.documentElement.scrollHeight - vh
+        bar.style.transform = `scaleX(${(max > 0 ? Math.min(1, y / max) : 0).toFixed(4)})`
+      }
+    }
+    const req = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(frame)
+      }
+    }
+    window.addEventListener("scroll", req, { passive: true })
+    window.addEventListener("resize", req)
+    frame()
+
+    const cleanups: Array<() => void> = []
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll<HTMLElement>(".mz .card").forEach((card) => {
+        const move = (e: PointerEvent) => {
+          const r = card.getBoundingClientRect()
+          const x = (e.clientX - r.left) / r.width - 0.5
+          const yy = (e.clientY - r.top) / r.height - 0.5
+          card.classList.add("tilting")
+          card.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-yy * 8).toFixed(2)}deg) translateY(-4px)`
+        }
+        const leave = () => {
+          card.classList.remove("tilting")
+          card.style.transform = ""
+        }
+        card.addEventListener("pointermove", move)
+        card.addEventListener("pointerleave", leave)
+        cleanups.push(() => {
+          card.removeEventListener("pointermove", move)
+          card.removeEventListener("pointerleave", leave)
+        })
+      })
+    }
+
+    return () => {
+      window.removeEventListener("scroll", req)
+      window.removeEventListener("resize", req)
+      cleanups.forEach((f) => f())
+    }
+  }, [])
+
+  return <div className="progress" id="scroll-progress" aria-hidden="true" />
 }

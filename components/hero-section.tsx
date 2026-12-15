@@ -1,7 +1,6 @@
 'use client'
 
 import { ParticleTextEffect } from "./particle-text-effect"
-import { TunisiaMotif } from "./ui/tunisia-motif"
 import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
 import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 
@@ -21,8 +20,6 @@ export function HeroSection() {
           fontFamily='"IBM Plex Sans Arabic", Arial'
           fontSize={150}
         />
-        {/* Flag emblem (crescent and star) behind the lettering */}
-        <TunisiaMotif className="emblem" opacity={0.1} />
         <div className="sheen" aria-hidden="true" />
         <div className="caption">
           <div className="wrap">

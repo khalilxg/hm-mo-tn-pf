@@ -22,18 +22,34 @@ export default function HomePage() {
       <DonationThanksBanner />
       <main>
         <HeroSection />
-        <ParallaxBand src="/img/circuit.jpg" width={1400} height={900} position="top" />
+        <ParallaxBand
+          src="/img/circuit.jpg" width={1400} height={900} position="top"
+          kicker="مرشد القانوني التونسي"
+          title={<>القانون التونسي، <em>أوضح</em> وأقرب إليك.</>}
+        />
         <HowItWorksSection />
         <AnimatedFeaturesSection />
-        <ParallaxBand src="/img/trails.jpg" width={1400} height={1400} speed={0.2} />
+        <ParallaxBand
+          src="/img/trails.jpg" width={1400} height={1400} speed={0.2}
+          kicker="ذكاء اصطناعي مخصص"
+          title={<>إجابات منظمة، <em>مسنودة بالمراجع</em> التونسية.</>}
+        />
         <EnterpriseSection />
         <DisclaimerSection />
         <PricingSection />
-        <ParallaxBand src="/img/blocks.jpg" width={1400} height={900} />
+        <ParallaxBand
+          src="/img/blocks.jpg" width={1400} height={900} light
+          kicker="الاشتراك السنوي"
+          title={<>94 دينار في السنة. <em>رسائل غير محدودة.</em></>}
+        />
         <FAQSection />
         <AnimatedCTASection />
         <ContactSection />
-        <ParallaxBand src="/img/network.jpg" width={750} height={763} />
+        <ParallaxBand
+          src="/img/network.jpg" width={750} height={763}
+          kicker="من تطوير AIBC"
+          title={<>حلول برمجية وسحابية، <em>صُنعت في تونس.</em></>}
+        />
       </main>
       <Footer />
       <ParallaxScripts />

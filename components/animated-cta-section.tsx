@@ -14,6 +14,7 @@ export function AnimatedCTASection() {
   useEffect(() => setMounted(true), [])
   return (
     <div className="cta-band">
+      <span className="orb glow" data-depth="0.35" style={{ width: 560, height: 560, top: -120, left: '50%', marginLeft: -280 }} aria-hidden="true" />
       {/* Original floating paths animation (ui/floating-paths.tsx) */}
       <div className="paths">
         {mounted && <BackgroundPaths />}

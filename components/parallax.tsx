@@ -1,6 +1,7 @@
 "use client"
 
 import Script from "next/script"
+import type React from "react"
 import { useEffect, useRef } from "react"
 
 declare global {
@@ -20,16 +21,23 @@ export function ParallaxBand({
   height,
   speed,
   position,
+  light,
+  kicker,
+  title,
 }: {
   src: string
   width: number
   height: number
   speed?: number
   position?: string
+  /** Light image: dark headline on a white scrim */
+  light?: boolean
+  kicker?: string
+  title?: React.ReactNode
 }) {
   return (
     <div
-      className="parallax-container"
+      className={`parallax-container${light ? " light" : ""}`}
       data-parallax="scroll"
       data-bleed="10"
       data-image-src={src}
@@ -37,7 +45,16 @@ export function ParallaxBand({
       data-natural-height={height}
       {...(speed !== undefined ? { "data-speed": speed } : {})}
       {...(position ? { "data-position": position } : {})}
-    />
+    >
+      {title && (
+        <div className="band-copy" data-depth="-0.18">
+          <div className="wrap">
+            {kicker && <p className="kicker">{kicker}</p>}
+            <h2>{title}</h2>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
