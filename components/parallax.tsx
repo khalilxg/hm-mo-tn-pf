@@ -47,7 +47,7 @@ export function ParallaxBand({
       {...(position ? { "data-position": position } : {})}
     >
       {title && (
-        <div className="band-copy" data-depth="-0.18">
+        <div className="band-copy" data-depth="0.08">
           <div className="wrap">
             {kicker && <p className="kicker">{kicker}</p>}
             <h2>{title}</h2>
@@ -82,7 +82,40 @@ export function ParallaxScripts() {
         .trigger("resize.mz")
     }
     $('[data-parallax="scroll"]').parallax()
+    $(window).trigger("resize.px.parallax")
   }
+
+  // parallax.js only measures positions on load/resize. Re-measure whenever the page
+  // height changes (web font swap, FAQ answers opening, late images), so the image
+  // bands stay aligned with the page while scrolling.
+  useEffect(() => {
+    let raf = 0
+    let lastH = 0
+    const refresh = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement.scrollHeight
+        if (h === lastH) return
+        lastH = h
+        window.jQuery?.(window).trigger("resize.px.parallax")
+      })
+    }
+    const ro = "ResizeObserver" in window ? new ResizeObserver(refresh) : null
+    ro?.observe(document.body)
+    document.fonts?.ready.then(refresh)
+    const onLoad = () => {
+      lastH = 0
+      refresh()
+    }
+    window.addEventListener("load", onLoad)
+    document.addEventListener("toggle", refresh, true)
+    return () => {
+      cancelAnimationFrame(raf)
+      ro?.disconnect()
+      window.removeEventListener("load", onLoad)
+      document.removeEventListener("toggle", refresh, true)
+    }
+  }, [])
 
   useEffect(() => {
     // Clean the fixed mirror elements parallax.js adds to <body> when leaving the page.

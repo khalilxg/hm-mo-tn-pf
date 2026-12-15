@@ -27,8 +27,8 @@ export function HeroSection() {
               <span className="rule" />
               مرشد — رفيقك الذكي لفهم القانون التونسي ومراجعته، للطلبة والباحثين والمؤسسات.
             </p>
-            <a className="by" href="https://web.aibc.tn" target="_blank" rel="noopener noreferrer">
-              web.aibc.tn ↗
+            <a className="by" href="https://legale.morched.tn" target="_blank" rel="noopener noreferrer">
+              legale.morched.tn ↗
             </a>
           </div>
         </div>

@@ -37,8 +37,8 @@ const steps = [
 export function HowItWorksSection() {
   return (
     <section className="stone">
-      <span className="orb ring" data-depth="0.25" style={{ width: 520, height: 520, top: -140, left: -180 }} aria-hidden="true" />
-      <span className="orb dot" data-depth="0.5" style={{ width: 10, height: 10, top: '22%', left: '12%' }} aria-hidden="true" />
+      <span className="orb ring" data-depth="-0.12" style={{ width: 520, height: 520, top: -140, left: -180 }} aria-hidden="true" />
+      <span className="orb dot" data-depth="-0.25" style={{ width: 10, height: 10, top: '22%', left: '12%' }} aria-hidden="true" />
       <div className="wrap">
         <div className="head rv" id="how-it-works">
           <h2>كيف يعمل مرشد؟</h2>

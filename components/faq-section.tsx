@@ -59,8 +59,8 @@ const faqs = [
 export function FAQSection() {
   return (
     <section className="stone">
-      <span className="orb ring thin" data-depth="0.22" style={{ width: 620, height: 620, bottom: -260, right: -200 }} aria-hidden="true" />
-      <span className="orb dot" data-depth="-0.4" style={{ width: 8, height: 8, top: '30%', right: '46%' }} aria-hidden="true" />
+      <span className="orb ring thin" data-depth="-0.12" style={{ width: 620, height: 620, bottom: -260, right: -200 }} aria-hidden="true" />
+      <span className="orb dot" data-depth="-0.25" style={{ width: 8, height: 8, top: '30%', right: '46%' }} aria-hidden="true" />
       <div className="wrap faq" id="faq">
         <div className="rv">
           <h2>أسئلة شائعة</h2>

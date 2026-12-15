@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { TunisiaMotif } from "./ui/tunisia-motif"
+import { SocialLinks } from "./social-links"
 import { EditeurSection, ContactInfoSection, CGVSection, PrivacyPolicySection, Divider } from "./legal-content"
 
 export function Footer() {
@@ -24,6 +25,7 @@ export function Footer() {
                 5000 وثيقة قانونية تونسية، وتسهيل المراجعة والتحضير للامتحانات.
               </p>
               <q>ابدأ رحلتك في إتقان القانون التونسي مع مرشد قانون</q>
+              <SocialLinks />
             </div>
             <div>
               <h4>المنصة</h4>

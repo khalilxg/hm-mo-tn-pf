@@ -1,5 +1,7 @@
 "use client"
 
+import { SocialLinks } from "./social-links"
+
 import { useState } from "react"
 
 interface FormState {
@@ -82,6 +84,7 @@ export function ContactSection() {
             </a>
           </div>
           <p style={{ color: "var(--ink-2)", fontSize: 15, marginTop: 8 }}>AIBC SARL — Pépinière de l&apos;ISTC، برج السدرية 8020، تونس</p>
+          <SocialLinks light />
         </div>
         <form onSubmit={handleSubmit} className="rv" noValidate>
           <label htmlFor="contact-name">

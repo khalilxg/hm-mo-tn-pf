@@ -56,8 +56,8 @@ function Card({
 export function AnimatedFeaturesSection() {
   return (
     <section className="dark">
-      <span className="orb glow" data-depth="0.3" style={{ width: 640, height: 640, top: -160, right: -220 }} aria-hidden="true" />
-      <span className="orb ring" data-depth="-0.2" style={{ width: 300, height: 300, bottom: -80, left: '6%', borderColor: 'rgba(255,255,255,.08)' }} aria-hidden="true" />
+      <span className="orb glow" data-depth="-0.18" style={{ width: 640, height: 640, top: -160, right: -220 }} aria-hidden="true" />
+      <span className="orb ring" data-depth="-0.12" style={{ width: 300, height: 300, bottom: -80, left: '6%', borderColor: 'rgba(255,255,255,.08)' }} aria-hidden="true" />
       <div className="wrap">
         <div className="head rv" id="features">
           <h2>لماذا مرشد؟ أكثر من مجرد تطبيق مراسلة.</h2>

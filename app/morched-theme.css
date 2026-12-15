@@ -407,3 +407,16 @@ html:has(.mz) body { background: #fff; }
    so the page wrapper must stay transparent; the white comes from <body>. */
 .mz:not(.mz-portal) { background: transparent; }
 html:has(.mz) body { background: #fff; }
+
+/* ---- Social links + brand URL ---- */
+.mz .social { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
+.mz .social a.s { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ffffff33; display: grid; place-items: center; color: #fff; text-decoration: none; transition: background .25s, border-color .25s, transform .25s, color .25s; }
+.mz .social a.s svg { width: 18px; height: 18px; }
+.mz .social a.s:hover { background: #E70013; border-color: #E70013; color: #fff; transform: translateY(-2px); }
+.mz .social a.url { direction: ltr; color: #fff; text-decoration: none; border-bottom: 1px solid #ffffff55; margin-inline-start: 6px; font-size: 15px; font-weight: 500; letter-spacing: .02em; transition: border-color .2s; }
+.mz .social a.url:hover { border-color: #E70013; }
+.mz .social.light a.s { border-color: var(--line); color: var(--ink); }
+.mz .social.light a.s:hover { color: #fff; }
+.mz .social.light a.url { color: var(--ink); border-color: #11111133; }
+.mz .brand-url { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; color: #fff; opacity: .85; direction: ltr; letter-spacing: .04em; text-decoration: none; border-bottom: 1px solid #ffffff55; padding-bottom: 2px; font-size: 15px; transition: opacity .2s, border-color .2s; }
+.mz .brand-url:hover { opacity: 1; border-color: #fff; }

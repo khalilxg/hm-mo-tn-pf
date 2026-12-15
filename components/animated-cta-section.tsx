@@ -14,7 +14,7 @@ export function AnimatedCTASection() {
   useEffect(() => setMounted(true), [])
   return (
     <div className="cta-band">
-      <span className="orb glow" data-depth="0.35" style={{ width: 560, height: 560, top: -120, left: '50%', marginLeft: -280 }} aria-hidden="true" />
+      <span className="orb glow" data-depth="-0.18" style={{ width: 560, height: 560, top: -120, left: '50%', marginLeft: -280 }} aria-hidden="true" />
       {/* Original floating paths animation (ui/floating-paths.tsx) */}
       <div className="paths">
         {mounted && <BackgroundPaths />}
@@ -32,6 +32,9 @@ export function AnimatedCTASection() {
             اتصل بنا
           </a>
         </div>
+        <a className="brand-url" href="https://legale.morched.tn" target="_blank" rel="noopener noreferrer">
+          legale.morched.tn ↗
+        </a>
       </div>
     </div>
   )
