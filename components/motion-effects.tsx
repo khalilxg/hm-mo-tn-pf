@@ -85,6 +85,7 @@ export function MotionEffects() {
     const hero = document.getElementById("hero")
     const heroCanvas = hero?.querySelector<HTMLElement>("canvas") ?? null
     const heroCap = hero?.querySelector<HTMLElement>(".caption") ?? null
+    const heroSky = hero?.querySelector<SVGElement>(".skyline") ?? null
     const bar = document.getElementById("scroll-progress")
     let ticking = false
 
@@ -104,6 +105,7 @@ export function MotionEffects() {
         const h = hero.offsetHeight
         if (y < h) {
           if (heroCanvas) heroCanvas.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0) scale(${(1 + (y / h) * 0.08).toFixed(3)})`
+          if (heroSky) heroSky.style.transform = `translate3d(0,${(y * 0.18).toFixed(1)}px,0)`
           if (heroCap) {
             heroCap.style.transform = `translate3d(0,${(y * 0.2).toFixed(1)}px,0)`
             heroCap.style.opacity = Math.max(0, 1 - y / (h * 0.6)).toFixed(3)

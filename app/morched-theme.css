@@ -501,7 +501,7 @@ html:has(.mz) body { background: #fff; }
 /* ===== Architecture: a tilted stack of layers ===== */
 .mz .arch .hint { color: rgba(255,255,255,.55); font-size: 14px; }
 .mz .arch-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.mz .stage { position: sticky; top: 90px; height: min(600px, 78vh); perspective: 1500px; perspective-origin: 50% 30%; display: flex; align-items: center; justify-content: center; }
+.mz .stage { position: sticky; top: 11vh; height: 78vh; perspective: 1500px; perspective-origin: 50% 30%; display: flex; align-items: center; justify-content: center; }
 .mz .stack { position: relative; width: min(340px, 72vw); aspect-ratio: 3 / 2; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(var(--spin, -38deg)); transition: transform .6s cubic-bezier(.2,.7,.2,1); --gap: 30px; }
 .mz .plane { position: absolute; inset: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); box-shadow: 0 30px 60px rgba(0,0,0,.45); transform: translateZ(calc(var(--z) * var(--gap))); transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .45s, background .45s, border-color .45s; opacity: .55; backdrop-filter: blur(2px); overflow: hidden; }
 .mz .plane.past { opacity: .14; }
@@ -552,6 +552,7 @@ html:has(.mz) body { background: #fff; }
 
 /* steps text */
 .mz .layer-steps { list-style: none; margin: 0; padding: 0; }
+.mz .layer-spacer { display: none; }
 .mz .layer-step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .32; transition: opacity .4s; padding-inline-start: 22px; border-inline-start: 2px solid rgba(255,255,255,.12); }
 .mz .layer-step.on { opacity: 1; border-color: #E70013; }
 .mz .layer-step .n { color: #ff3b4a; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
@@ -560,19 +561,6 @@ html:has(.mz) body { background: #fff; }
 .mz .layer-step:first-child { padding-top: 0; }
 .mz .layer-step:last-child { min-height: 70vh; }
 
-@media (max-width: 900px) {
-  .mz .arch-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .mz .stage { top: 56px; height: 46vh; z-index: 2; perspective-origin: 50% 60%; background: linear-gradient(var(--night) 88%, rgba(14,11,11,0)); margin: 0 calc(-1 * clamp(18px, 4vw, 28px)); }
-  .mz .arch-grid::before { content: ""; position: sticky; top: 0; display: block; height: 56px; margin-bottom: -56px; background: var(--night); z-index: 2; }
-  .mz .stack { width: min(230px, 58vw); }
-  .mz .illus { display: none; }
-  .mz .layer-step { min-height: 46vh; justify-content: flex-start; padding-top: 3vh; }
-  .mz .layer-step:last-child { min-height: 55vh; }
-  .mz .layer-step h3 { font-size: 22px; }
-  .mz .layer-step p { font-size: 16px; }
-  .mz .art .bubble { font-size: 10px; }
-  .mz .plane-tag { font-size: 9.5px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .mz .stack, .mz .plane { transition: none; }
   .mz .layer-step { opacity: 1; }
@@ -589,3 +577,58 @@ html:has(.mz) body { background: #fff; }
 .mz .stack { transition: none; will-change: transform; }
 .mz .plane { transition: translate .45s cubic-bezier(.2,.7,.2,1), opacity .45s, background .45s, border-color .45s, box-shadow .45s; }
 .mz .plane.on { transform: translateZ(calc(var(--z) * var(--gap))); translate: 0 0 26px; }
+
+/* ===== Layers: desktop centred in the screen, phone as a full-screen pinned scene ===== */
+.mz .layer-step:last-child { min-height: 52vh; }
+@media (max-width: 900px) {
+  .mz .arch-grid { display: block; }
+  .mz .arch-grid::before { content: none; }
+  /* the stack is pinned full screen and centred in the space above the text card */
+  .mz .stage { top: 0; height: 100vh; height: 100svh; margin: 0 calc(-1 * clamp(18px, 4vw, 28px)); padding: 56px 0 34svh; background: none; z-index: 0; perspective-origin: 50% 45%; }
+  .mz .stack { width: min(250px, 62vw); }
+  .mz .illus { display: none; }
+  /* each layer's text scrolls over the scene as a card at the bottom of the screen */
+  .mz .layer-steps { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
+  .mz .layer-step { min-height: 100vh; min-height: 100svh; justify-content: flex-end; padding: 0 0 92px; border: 0; opacity: 0; transition: opacity .35s; background: linear-gradient(rgba(14,11,11,0) 58%, rgba(14,11,11,.94) 72%); }
+  .mz .layer-step:last-child { min-height: 100svh; }
+  .mz .layer-step.on { opacity: 1; }
+  .mz .layer-step h3 { font-size: 22px; }
+  .mz .layer-step p { font-size: 16px; }
+  .mz .art .bubble { font-size: 10px; }
+  .mz .plane-tag { font-size: 9.5px; }
+}
+
+/* ===== Tunisian identity ===== */
+/* medina skyline at the bottom of the red hero, drifting slower than the page */
+.mz .hero .skyline { position: absolute; left: 0; right: 0; bottom: 6px; width: 100%; height: clamp(120px, 26vh, 240px); opacity: .17; z-index: 1; pointer-events: none; will-change: transform; }
+/* traditional 8-pointed-star tile pattern behind the light sections */
+.mz section.stone {
+  background-color: var(--stone);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E70013' stroke-opacity='.08' stroke-width='1.2'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0L20 20M96 0L76 20M0 96L20 76M96 96L76 76M48 0V20M48 96V76M0 48H20M96 48H76'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+.mz .why { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E70013' stroke-opacity='.05' stroke-width='1.2'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 96px 96px; }
+
+/* desktop: the stack is already pinned while the first layer is read, and stays pinned for the last */
+@media (min-width: 901px) {
+  .mz .layer-step:first-child { min-height: 80vh; }
+  .mz .layer-step:last-child { min-height: 80vh; }
+}
+@media (max-width: 900px) {
+  .mz .stage { padding-bottom: 30svh; }
+  /* light image bands: text at the top over a white fade, picture visible underneath */
+  .mz .parallax-container.light { align-items: flex-start; }
+  .mz .parallax-container.light::before { background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.82) 42%, rgba(255,255,255,0) 72%); }
+  .mz .parallax-container.light .band-copy { padding-top: 26px; }
+}
+/* phones: stacked cards — every card stays pinned under the stack until the section ends;
+   each new card slides up and covers the previous one */
+@media (max-width: 900px) {
+  .mz .layer-step { display: contents; }
+  .mz .layer-card { position: sticky; top: 61vh; top: 61svh; background: var(--night); padding: 18px 0 20px; box-shadow: 0 -30px 26px -4px var(--night); }
+  .mz .layer-step:first-child .layer-card { margin-top: 61vh; margin-top: 61svh; }
+  /* spacing between cards: spacer elements, not margins (a pinned element's margin
+     counts against its section, which made the cards leave early) */
+  .mz .layer-spacer { display: block; height: 62vh; height: 62svh; }
+  .mz .layer-step:last-child .layer-spacer { height: 42vh; height: 42svh; }
+}

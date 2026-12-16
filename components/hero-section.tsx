@@ -1,6 +1,7 @@
 'use client'
 
 import { ParticleTextEffect } from "./particle-text-effect"
+import { TunisianSkyline } from "./tunisian-skyline"
 import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
 import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 import { arrow, dict, type Lang } from "@/lib/i18n"
@@ -22,6 +23,7 @@ export function HeroSection({ lang = "ar" }: { lang?: Lang }) {
           fontFamily='"IBM Plex Sans Arabic", Arial'
           fontSize={150}
         />
+        <TunisianSkyline />
         <div className="sheen" aria-hidden="true" />
         <div className="caption">
           <div className="wrap">

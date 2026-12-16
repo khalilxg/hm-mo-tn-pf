@@ -111,6 +111,7 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
 
   // Which layer is being read: the step closest to the middle of the screen.
   useEffect(() => {
+    if (window.innerWidth < 900) return // phones: see the scroll handler below
     const steps = Array.from(rootRef.current?.querySelectorAll<HTMLElement>(".layer-step") ?? [])
     const io = new IntersectionObserver(
       (entries) => {
@@ -118,8 +119,7 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
           if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i))
         })
       },
-      // on phones the stack is pinned at the top: read the step in the visible area below it
-      { rootMargin: window.innerWidth < 900 ? "-62% 0px -28% 0px" : "-45% 0px -45% 0px" },
+      { rootMargin: "-45% 0px -45% 0px" },
     )
     steps.forEach((s) => io.observe(s))
     return () => io.disconnect()
@@ -141,7 +141,11 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
       if (!planes.length) return
       const top = Math.min(...planes.map((r) => r.top))
       const bottom = Math.max(...planes.map((r) => r.bottom))
-      const offset = (top + bottom) / 2 - (st.top + st.height / 2)
+      const cs = getComputedStyle(stage)
+      const padTop = parseFloat(cs.paddingTop) || 0
+      const padBottom = parseFloat(cs.paddingBottom) || 0
+      const target = st.top + padTop + (st.height - padTop - padBottom) / 2
+      const offset = (top + bottom) / 2 - target
       if (Math.abs(offset) > 0.5) {
         shift -= offset
         pos.style.setProperty("--shift", `${shift.toFixed(1)}px`)
@@ -162,6 +166,14 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
         pos.style.setProperty("--spin", `${(-38 - p * 8).toFixed(2)}deg`)
       } else {
         pos.style.setProperty("--gap", "70px")
+      }
+      if (window.innerWidth < 900) {
+        // phones: the current layer is the last card that has reached its pinned spot
+        let a = 0
+        el.querySelectorAll<HTMLElement>(".layer-card").forEach((c, i) => {
+          if (c.getBoundingClientRect().top <= window.innerHeight * 0.62 + 2) a = i
+        })
+        setActive((prev) => (prev === a ? prev : a))
       }
       center()
       // keep centring for a moment while the active layer finishes lifting
@@ -272,11 +284,14 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
             <ol className="layer-steps">
               {t.layers.map((l, i) => (
                 <li key={l.name} className={`layer-step${i === active ? " on" : ""}`} data-i={i}>
-                  <span className="n">
-                    {t.layerWord} {i + 1}/6 · {l.tag}
-                  </span>
-                  <h3>{l.name}</h3>
-                  <p>{l.text}</p>
+                  <div className="layer-card">
+                    <span className="n">
+                      {t.layerWord} {i + 1}/6 · {l.tag}
+                    </span>
+                    <h3>{l.name}</h3>
+                    <p>{l.text}</p>
+                  </div>
+                  <span className="layer-spacer" aria-hidden="true" />
                 </li>
               ))}
             </ol>

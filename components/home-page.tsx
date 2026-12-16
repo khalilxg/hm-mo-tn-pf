@@ -47,7 +47,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <FAQSection lang={lang} />
         <AnimatedCTASection lang={lang} />
         <ContactSection lang={lang} />
-        <ParallaxBand src="/img/network.jpg" width={750} height={763} kicker={b[3].kicker} title={band(3)} />
+        <ParallaxBand src={lang === "ar" ? "/img/door-rtl.jpg" : "/img/door-ltr.jpg"} width={1400} height={900} light kicker={b[3].kicker} title={band(3)} />
       </main>
       <Footer lang={lang} />
       <ParallaxScripts />
