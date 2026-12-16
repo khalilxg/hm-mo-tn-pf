@@ -107,6 +107,7 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
   const [active, setActive] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)
   const stackRef = useRef<HTMLDivElement>(null)
+  const kickRef = useRef<() => void>()
 
   // Which layer is being read: the step closest to the middle of the screen.
   useEffect(() => {
@@ -124,30 +125,54 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
     return () => io.disconnect()
   }, [])
 
-  // The stack opens up (layers move apart) as the visitor goes deeper.
+  // The stack opens up (layers move apart) as the visitor goes deeper, and is kept
+  // centred in its stage by measuring the layers (3D perspective makes it drift upward).
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      stackRef.current?.style.setProperty("--gap", "70px")
-      return
-    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf = 0
+    let settle = 0
+    let shift = 0
+    const center = () => {
+      const pos = stackRef.current
+      const stage = pos?.parentElement
+      if (!pos || !stage) return
+      const st = stage.getBoundingClientRect()
+      const planes = Array.from(pos.querySelectorAll<HTMLElement>(".plane")).map((p) => p.getBoundingClientRect())
+      if (!planes.length) return
+      const top = Math.min(...planes.map((r) => r.top))
+      const bottom = Math.max(...planes.map((r) => r.bottom))
+      const offset = (top + bottom) / 2 - (st.top + st.height / 2)
+      if (Math.abs(offset) > 0.5) {
+        shift -= offset
+        pos.style.setProperty("--shift", `${shift.toFixed(1)}px`)
+      }
+    }
     const frame = () => {
       raf = 0
       const el = rootRef.current
-      const stack = stackRef.current
-      if (!el || !stack) return
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / (r.height - vh * 0.4)))
-      const small = window.innerWidth < 900
-      const [minGap, extra] = small ? [16, 22] : [26, 62]
-      stack.style.setProperty("--gap", `${(minGap + Math.min(1, p * 1.8) * extra).toFixed(1)}px`)
-      stack.style.setProperty("--spin", `${(-38 - p * 8).toFixed(2)}deg`)
+      const pos = stackRef.current
+      if (!el || !pos) return
+      if (!reduce) {
+        const r = el.getBoundingClientRect()
+        const vh = window.innerHeight
+        const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / (r.height - vh * 0.4)))
+        const small = window.innerWidth < 900
+        const [minGap, extra] = small ? [16, 22] : [26, 62]
+        pos.style.setProperty("--gap", `${(minGap + Math.min(1, p * 1.8) * extra).toFixed(1)}px`)
+        pos.style.setProperty("--spin", `${(-38 - p * 8).toFixed(2)}deg`)
+      } else {
+        pos.style.setProperty("--gap", "70px")
+      }
+      center()
+      // keep centring for a moment while the active layer finishes lifting
+      if (settle-- > 0) raf = requestAnimationFrame(frame)
     }
     const req = () => {
+      settle = 30
       if (!raf) raf = requestAnimationFrame(frame)
     }
-    frame()
+    kickRef.current = req
+    req()
     window.addEventListener("scroll", req, { passive: true })
     window.addEventListener("resize", req)
     return () => {
@@ -156,6 +181,11 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
       if (raf) cancelAnimationFrame(raf)
     }
   }, [])
+
+  // re-centre when the active layer changes (it lifts by 26px)
+  useEffect(() => {
+    kickRef.current?.()
+  }, [active])
 
   return (
     <>
@@ -219,7 +249,8 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
           </div>
           <div className="arch-grid" ref={rootRef}>
             <div className="stage" aria-hidden="true">
-              <div className="stack" ref={stackRef} data-active={active}>
+              <div className="stack-pos" ref={stackRef}>
+              <div className="stack" data-active={active}>
                 {t.layers.map((l, i) => (
                   <div
                     key={l.name}
@@ -234,6 +265,7 @@ export function ArchitectureSection({ lang = "ar" }: { lang?: Lang }) {
                   </div>
                 ))}
                 <span className="beam" />
+              </div>
               </div>
               <small className="illus">{t.illustration}</small>
             </div>

@@ -55,6 +55,13 @@ export function MotionEffects() {
     )
     document.querySelectorAll(".mz .rv, .mz .rv-line").forEach((el) => io.observe(el))
 
+    // Performance: pause looping CSS animations in sections that are off screen
+    const pauseIO = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)),
+      { rootMargin: "150px 0px" },
+    )
+    document.querySelectorAll(".mz main > section, .mz .cta-band, .mz .hero").forEach((el) => pauseIO.observe(el))
+
     const onScroll = () => {
       const hero = document.getElementById("hero")
       const float = document.getElementById("float-actions")
@@ -65,6 +72,7 @@ export function MotionEffects() {
 
     return () => {
       io.disconnect()
+      pauseIO.disconnect()
       window.removeEventListener("scroll", onScroll)
     }
   }, [])

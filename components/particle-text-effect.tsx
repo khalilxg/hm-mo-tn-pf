@@ -273,7 +273,14 @@ export function ParticleTextEffect({
     }
   }
 
+  // Performance: no drawing while the hero is scrolled out of view
+  const visibleRef = useRef(true)
+
   const animate = () => {
+    if (!visibleRef.current) {
+      animationRef.current = requestAnimationFrame(animate)
+      return
+    }
     const canvas = canvasRef.current
     if (!canvas) return
 
@@ -346,6 +353,12 @@ export function ParticleTextEffect({
     // Start animation
     animate()
 
+    // Performance: pause drawing while the hero is off screen
+    const io = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting
+    })
+    io.observe(canvas)
+
     // Mouse event handlers
     const handleMouseDown = (e: MouseEvent) => {
       mouseRef.current.isPressed = true
@@ -383,6 +396,7 @@ export function ParticleTextEffect({
     window.addEventListener("resize", handleResize)
 
     return () => {
+      io.disconnect()
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current)
       }

@@ -562,7 +562,8 @@ html:has(.mz) body { background: #fff; }
 
 @media (max-width: 900px) {
   .mz .arch-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .mz .stage { top: 0; height: 50vh; z-index: 2; perspective-origin: 50% 60%; background: linear-gradient(var(--night) 88%, rgba(14,11,11,0)); margin: 0 calc(-1 * clamp(18px, 4vw, 28px)); padding-top: 4vh; }
+  .mz .stage { top: 56px; height: 46vh; z-index: 2; perspective-origin: 50% 60%; background: linear-gradient(var(--night) 88%, rgba(14,11,11,0)); margin: 0 calc(-1 * clamp(18px, 4vw, 28px)); }
+  .mz .arch-grid::before { content: ""; position: sticky; top: 0; display: block; height: 56px; margin-bottom: -56px; background: var(--night); z-index: 2; }
   .mz .stack { width: min(230px, 58vw); }
   .mz .illus { display: none; }
   .mz .layer-step { min-height: 46vh; justify-content: flex-start; padding-top: 3vh; }
@@ -576,3 +577,15 @@ html:has(.mz) body { background: #fff; }
   .mz .stack, .mz .plane { transition: none; }
   .mz .layer-step { opacity: 1; }
 }
+
+/* ===== Smoother scrolling ===== */
+/* looping animations pause while their section is off screen */
+.mz .offscreen, .mz .offscreen * { animation-play-state: paused !important; }
+/* the blur in the reveal effect is costly on phones */
+@media (max-width: 900px) { .mz .rv { filter: none !important; } }
+/* layer stack: follows the scroll directly (no lagging transition); the script keeps it
+   centred in its stage by measuring the layers and setting --shift. */
+.mz .stack-pos { transform-style: preserve-3d; transform: translateY(var(--shift, 0px)); --gap: 30px; }
+.mz .stack { transition: none; will-change: transform; }
+.mz .plane { transition: translate .45s cubic-bezier(.2,.7,.2,1), opacity .45s, background .45s, border-color .45s, box-shadow .45s; }
+.mz .plane.on { transform: translateZ(calc(var(--z) * var(--gap))); translate: 0 0 26px; }
