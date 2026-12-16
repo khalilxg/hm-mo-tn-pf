@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CGVSection } from "@/components/legal-content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cgv" },
   title: "Conditions générales de vente - مرشد القانوني التونسي",
   description: "Conditions générales de vente de la plateforme مرشد القانوني التونسي, éditée par AIBC SARL.",
 }

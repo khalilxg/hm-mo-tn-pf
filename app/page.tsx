@@ -13,10 +13,17 @@ import { Footer } from "@/components/footer"
 import { DonationThanksBanner } from "@/components/donation-button"
 import { ParallaxBand, ParallaxScripts } from "@/components/parallax"
 import { MotionEffects } from "@/components/motion-effects"
+import { StructuredData } from "@/components/structured-data"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
 
 export default function HomePage() {
   return (
     <div className="mz" dir="rtl">
+      <StructuredData />
       <DisclaimerBanner />
       <Header />
       <DonationThanksBanner />

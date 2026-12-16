@@ -3,6 +3,7 @@ import Link from "next/link"
 import { PrivacyPolicySection } from "@/components/legal-content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/politique-de-confidentialite" },
   title: "Politique de confidentialité - مرشد القانوني التونسي",
   description:
     "Politique de confidentialité de la plateforme مرشد القانوني التونسي : données collectées, finalité, durée de conservation et droits des utilisateurs.",

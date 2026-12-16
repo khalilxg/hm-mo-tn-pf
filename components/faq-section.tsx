@@ -1,4 +1,4 @@
-const faqs = [
+export const faqs = [
   {
     question: "ما هي منصة مرشد القانوني التونسي؟",
     answer:

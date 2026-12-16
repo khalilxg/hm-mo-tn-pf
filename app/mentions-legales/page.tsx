@@ -3,6 +3,7 @@ import Link from "next/link"
 import { EditeurSection, ContactInfoSection } from "@/components/legal-content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/mentions-legales" },
   title: "Mentions légales - مرشد القانوني التونسي",
   description: "Mentions légales de la plateforme مرشد القانوني التونسي, éditée par AIBC SARL.",
 }
