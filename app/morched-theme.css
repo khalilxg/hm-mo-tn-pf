@@ -459,3 +459,8 @@ html:has(.mz) body { background: #fff; }
 .mz[dir=ltr] .dlg .x, .mz [dir=ltr] .dlg .x { left: auto; right: 12px; }
 .mz .sample .typed { display: inline-block; }
 .mz .dlg .heart { display: block; margin: 0 auto; }
+
+/* Header: sits right under the disclaimer banner from the first paint (no JS needed),
+   then pins to the top of the screen once the banner has scrolled away. */
+.mz .top { position: absolute; top: auto; }
+.mz .top.pinned { position: fixed; top: 0; }

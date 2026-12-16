@@ -121,7 +121,16 @@ export function ParallaxScripts() {
     // Clean the fixed mirror elements parallax.js adds to <body> when leaving the page.
     return () => {
       const $ = window.jQuery
-      if ($ && $.fn && $.fn.parallax) $('[data-parallax="scroll"]').parallax("destroy")
+      if (!$ || !$.fn || !$.fn.parallax) return
+      // On phones parallax.js uses static backgrounds and creates no mirror layers:
+      // only destroy the bands that really have one (destroying the others threw).
+      $('[data-parallax="scroll"]').each(function (this: HTMLElement) {
+        try {
+          if ($(this).data("px.parallax")) $(this).parallax("destroy")
+        } catch {
+          /* ignore */
+        }
+      })
     }
   }, [])
 
