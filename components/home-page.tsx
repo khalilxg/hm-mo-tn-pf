@@ -13,6 +13,7 @@ import { Footer } from "@/components/footer"
 import { DonationThanksBanner } from "@/components/donation-button"
 import { ParallaxBand, ParallaxScripts } from "@/components/parallax"
 import { MotionEffects } from "@/components/motion-effects"
+import { ArchitectureSection } from "@/components/architecture-section"
 import { StructuredData } from "@/components/structured-data"
 import { dict, dirOf, type Lang } from "@/lib/i18n"
 
@@ -37,6 +38,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <ParallaxBand src="/img/circuit.jpg" width={1400} height={900} position="top" kicker={b[0].kicker} title={band(0)} />
         <HowItWorksSection lang={lang} />
         <AnimatedFeaturesSection lang={lang} />
+        <ArchitectureSection lang={lang} />
         <ParallaxBand src="/img/trails.jpg" width={1400} height={1400} speed={0.2} kicker={b[1].kicker} title={band(1)} />
         <EnterpriseSection lang={lang} />
         <DisclaimerSection lang={lang} />

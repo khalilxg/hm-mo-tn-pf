@@ -51,6 +51,25 @@ export interface Dict {
     fullP: string
   }
   bands: { kicker: string; title: [string, string, string] }[]
+  arch: {
+    kicker: string
+    title: string
+    lead: string
+    problemTitle: string
+    problemText: string
+    solutionTitle: string
+    solutionText: string
+    keyLine: string
+    compareHead: [string, string, string]
+    compare: [string, string, string][]
+    layersTitle: string
+    layersHint: string
+    layerWord: string
+    layers: { name: string; tag: string; text: string }[]
+    flow: string
+    plane: { question: string; writing: string; vectors: string; nearest: string; split: string; docs: [string, string, string] }
+    illustration: string
+  }
   enterprise: { title: string; intro: string; caps: [string, string][] }
   disclaimer: { title: string; intro: string; points: Item[] }
   pricing: {
@@ -198,6 +217,38 @@ const ar: Dict = {
     { kicker: "الاشتراك السنوي", title: ["94 دينار في السنة. ", "رسائل غير محدودة.", ""] },
     { kicker: "من تطوير AIBC", title: ["حلول برمجية وسحابية، ", "صُنعت في تونس.", ""] },
   ],
+  arch: {
+    kicker: "لماذا مرشد؟",
+    title: "كبرى شركات الذكاء الاصطناعي لا تستثمر في القانون التونسي. لهذا بنينا مرشد.",
+    lead: "الشركات التي تطوّر ChatGPT وClaude وغيرهما تستثمر في تدريب نماذجها على المعرفة الأكثر طلبًا في العالم: البرمجة والعلوم والتجارة، وعلى بيانات الأسواق الكبرى كالولايات المتحدة وبريطانيا وأوروبا. أما إدخال آلاف النصوص القانونية التونسية في نماذجها فلا يحقّق لها عائدًا على الاستثمار، لذلك لا تستثمر فيه.",
+    problemTitle: "المشكلة",
+    problemText: "النموذج العام يجيب من ذاكرته، أي مما تعلّمه وقت التدريب. إن لم تكن النصوص التونسية ضمن ما تعلّمه، أو تغيّرت بعده، جاءت الإجابة عامة أو قديمة أو غير دقيقة.",
+    solutionTitle: "حلّنا",
+    solutionText: "فصلنا الذكاء عن المعرفة. المعرفة القانونية التونسية تعيش في قاعدة بيانات مرشد، مفهرسة ومحيّنة، ويبحث فيها نظام يعمل مثل محرّك البحث قبل أي إجابة. ثم يتلقّى نموذج الذكاء الاصطناعي النصوص المسترجعة فقط، ليكتب منها ملخصًا واضحًا مع مصادره.",
+    keyLine: "مرشد قانون ليس مجرد روبوت محادثة: إنه منظومة بحث وفهرسة متكاملة تعمل قبل أن يصل سؤالك إلى الذكاء الاصطناعي.",
+    compareHead: ["", "روبوت محادثة عام", "مرشد قانون"],
+    compare: [
+      ["مصدر المعرفة", "ذاكرة التدريب العامة", "مكتبة نصوص قانونية تونسية مفهرسة"],
+      ["القانون التونسي", "تغطية محدودة", "مخصّص له بالكامل"],
+      ["التحيين", "حتى تاريخ التدريب", "تحديث دوري لقاعدة البيانات"],
+      ["قبل الإجابة", "يكتب مباشرة من ذاكرته", "يبحث أولًا عن النصوص الأقرب لسؤالك"],
+      ["المصادر", "نادرًا ما تُذكر", "الإجابة مبنية على النصوص المسترجعة"],
+    ],
+    layersTitle: "ما وراء مرشد قانون: ست طبقات قبل أن تصلك الإجابة",
+    layersHint: "مرّر للأسفل للنزول عبر الطبقات",
+    layerWord: "الطبقة",
+    layers: [
+      { name: "واجهة المحادثة", tag: "سؤالك", text: "تكتب سؤالك بالعربية في مساحة مرشد قانون. هذه هي الطبقة الوحيدة التي تراها، وخلفها منظومة كاملة." },
+      { name: "نموذج الذكاء الاصطناعي", tag: "يكتب", text: "يأتي في آخر السلسلة: يتلقّى سؤالك مع النصوص التي وجدها مرشد، ويصوغ منها ملخصًا منظّمًا. لا يُطلب منه أن يتذكّر القانون، بل أن يشرح ما وُجد." },
+      { name: "الشبكة العصبية للمعاني", tag: "يفهم", text: "تحوّل سؤالك وكل فقرة من النصوص إلى تمثيلات رياضية للمعنى (متجهات)، فتصبح المقارنة بين الأفكار ممكنة، لا بين الكلمات فقط." },
+      { name: "قاعدة بيانات مرشد", tag: "يبحث", text: "قاعدة بيانات رياضية متخصصة تخزّن هذه المتجهات وتفهرسها، وتجد في أجزاء من الثانية الفقرات الأقرب إلى معنى سؤالك، كمحرّك بحث داخل القانون التونسي." },
+      { name: "معالجة الوثائق", tag: "يحضّر", text: "قبل أي سؤال، تُنظَّف كل وثيقة وتُقسَّم إلى فقرات وتُربط بمرجعها ثم تُفهرس. هذا العمل الهندسي هو ما يجعل البحث دقيقًا." },
+      { name: "مكتبة مرشد القانونية", tag: "المصدر", text: "أكثر من 5000 وثيقة قانونية تونسية، من المجلات إلى نصوص الرائد الرسمي، مع تحديث دوري للقاعدة. من هنا تبدأ كل إجابة." },
+    ],
+    flow: "سؤال ← بحث في المعنى ← نصوص مسترجعة ← ملخص مع مصادره",
+    plane: { question: "ما هي شروط صحة العقد؟", writing: "يصوغ الملخص…", vectors: "متجهات المعنى", nearest: "أقرب الفقرات", split: "تقسيم · فهرسة", docs: ["الرائد الرسمي", "مجلة الالتزامات والعقود", "مجلة الشغل"] },
+    illustration: "رسم توضيحي مبسّط للمنظومة",
+  },
   enterprise: {
     title: "حل مؤسسي متكامل",
     intro: "نسخة خاصة كاملة من مرشد (Instance) لمؤسستكم: بياناتكم تبقى عندكم، ومزوّد الذكاء الاصطناعي تحت تحكّمكم، والواجهة باسمكم.",
@@ -366,6 +417,38 @@ const fr: Dict = {
     { kicker: "Abonnement annuel", title: ["94 DT par an. ", "Messages illimités.", ""] },
     { kicker: "Développé par AIBC", title: ["Solutions logicielles et cloud, ", "conçues en Tunisie.", ""] },
   ],
+  arch: {
+    kicker: "Pourquoi Morched ?",
+    title: "Les géants de l'IA n'investissent pas dans le droit tunisien. C'est pour cela que nous avons créé Morched.",
+    lead: "Les entreprises qui développent ChatGPT, Claude et les autres investissent dans l'entraînement de leurs modèles sur les savoirs les plus demandés au monde, le code, les sciences, le commerce, et sur les données des grands marchés comme les États-Unis, le Royaume-Uni et l'Europe. Intégrer des milliers de textes juridiques tunisiens dans leurs modèles ne leur offre pas de retour sur investissement : elles n'y investissent donc pas.",
+    problemTitle: "Le problème",
+    problemText: "Un modèle généraliste répond de mémoire, à partir de ce qu'il a appris pendant son entraînement. Si les textes tunisiens n'en faisaient pas partie, ou ont changé depuis, la réponse est vague, dépassée ou inexacte.",
+    solutionTitle: "Notre solution",
+    solutionText: "Nous avons séparé l'intelligence de la connaissance. Le droit tunisien vit dans la base de données de Morched, indexée et mise à jour, et un moteur de recherche y trouve les bons textes avant toute réponse. Le modèle d'IA ne reçoit ensuite que ces textes, pour en rédiger une synthèse claire avec ses sources.",
+    keyLine: "Morched Kanoun n'est pas un simple chatbot : c'est un système complet de recherche et d'indexation qui travaille avant même que votre question n'atteigne l'IA.",
+    compareHead: ["", "Chatbot généraliste", "Morched Kanoun"],
+    compare: [
+      ["Source du savoir", "Mémoire d'entraînement générale", "Bibliothèque indexée de textes juridiques tunisiens"],
+      ["Droit tunisien", "Couverture limitée", "Entièrement dédié"],
+      ["Mise à jour", "Jusqu'à la date d'entraînement", "Base actualisée régulièrement"],
+      ["Avant de répondre", "Rédige directement de mémoire", "Cherche d'abord les textes les plus proches de votre question"],
+      ["Sources", "Rarement citées", "Réponse fondée sur les textes retrouvés"],
+    ],
+    layersTitle: "Derrière Morched Kanoun : six couches avant votre réponse",
+    layersHint: "Faites défiler pour descendre à travers les couches",
+    layerWord: "Couche",
+    layers: [
+      { name: "L'interface de discussion", tag: "Votre question", text: "Vous écrivez votre question en arabe dans l'espace Morched Kanoun. C'est la seule couche visible ; derrière, tout un système travaille." },
+      { name: "Le modèle d'IA", tag: "Rédige", text: "Il intervient en dernier : il reçoit votre question avec les textes trouvés par Morched et en rédige une synthèse structurée. On ne lui demande pas de se souvenir du droit, mais d'expliquer ce qui a été trouvé." },
+      { name: "Le réseau de neurones du sens", tag: "Comprend", text: "Il transforme votre question et chaque passage des textes en représentations mathématiques du sens (des vecteurs), pour comparer des idées et pas seulement des mots." },
+      { name: "La base de données Morched", tag: "Cherche", text: "Une base de données mathématique spécialisée stocke et indexe ces vecteurs, et retrouve en une fraction de seconde les passages les plus proches du sens de votre question, comme un moteur de recherche dans le droit tunisien." },
+      { name: "Le traitement des documents", tag: "Prépare", text: "Avant toute question, chaque document est nettoyé, découpé en passages, relié à sa référence puis indexé. C'est ce travail d'ingénierie qui rend la recherche précise." },
+      { name: "La bibliothèque juridique Morched", tag: "La source", text: "Plus de 5 000 textes juridiques tunisiens, des codes aux textes du JORT, avec une base mise à jour régulièrement. C'est ici que commence chaque réponse." },
+    ],
+    flow: "Question → recherche par le sens → textes retrouvés → synthèse avec ses sources",
+    plane: { question: "ما هي شروط صحة العقد؟", writing: "Rédaction de la synthèse…", vectors: "Vecteurs de sens", nearest: "Passages les plus proches", split: "Découpage · indexation", docs: ["JORT", "Code des obligations et des contrats", "Code du travail"] },
+    illustration: "Illustration simplifiée du système",
+  },
   enterprise: {
     title: "Une solution complète pour les entreprises",
     intro: "Une instance privée complète de Morched pour votre organisation : vos données restent chez vous, le fournisseur d'IA est sous votre contrôle et l'interface porte votre marque.",
@@ -549,6 +632,38 @@ const en: Dict = {
     { kicker: "Yearly plan", title: ["94 TND a year. ", "Unlimited messages.", ""] },
     { kicker: "Built by AIBC", title: ["Software and cloud solutions, ", "made in Tunisia.", ""] },
   ],
+  arch: {
+    kicker: "Why Morched?",
+    title: "The AI giants don't invest in Tunisian law. That's why we built Morched.",
+    lead: "The companies behind ChatGPT, Claude and others invest in training their models on the knowledge most in demand worldwide, like coding, science and commerce, and on data from large markets such as the US, the UK and Europe. Feeding thousands of Tunisian legal texts into their models brings them no return on investment, so they don't invest in it.",
+    problemTitle: "The problem",
+    problemText: "A general model answers from memory, from what it learned during training. If Tunisian texts weren't part of that, or have changed since, the answer is vague, outdated or wrong.",
+    solutionTitle: "Our solution",
+    solutionText: "We separated intelligence from knowledge. Tunisian law lives in Morched's database, indexed and kept up to date, and a search engine finds the right texts before any answer. The AI model then receives only those texts, and writes a clear summary from them with their sources.",
+    keyLine: "Morched Kanoun isn't just a chatbot: it's a complete search and indexing system that works before your question even reaches the AI.",
+    compareHead: ["", "General chatbot", "Morched Kanoun"],
+    compare: [
+      ["Source of knowledge", "General training memory", "Indexed library of Tunisian legal texts"],
+      ["Tunisian law", "Limited coverage", "Fully dedicated to it"],
+      ["Updates", "Up to its training date", "Database updated regularly"],
+      ["Before answering", "Writes straight from memory", "First searches for the texts closest to your question"],
+      ["Sources", "Rarely given", "Answer built on the retrieved texts"],
+    ],
+    layersTitle: "Behind Morched Kanoun: six layers before your answer",
+    layersHint: "Scroll down to travel through the layers",
+    layerWord: "Layer",
+    layers: [
+      { name: "The chat interface", tag: "Your question", text: "You type your question in Arabic in the Morched Kanoun workspace. It's the only layer you see; behind it, a whole system is at work." },
+      { name: "The AI model", tag: "Writes", text: "It comes last in the chain: it receives your question together with the texts Morched found, and writes a structured summary from them. It isn't asked to remember the law, only to explain what was found." },
+      { name: "The meaning network", tag: "Understands", text: "A neural network turns your question and every passage of the texts into mathematical representations of meaning (vectors), so ideas can be compared, not just words." },
+      { name: "The Morched database", tag: "Searches", text: "A specialized mathematical database stores and indexes these vectors, and finds in a fraction of a second the passages closest in meaning to your question, like a search engine inside Tunisian law." },
+      { name: "Document processing", tag: "Prepares", text: "Before any question, each document is cleaned, split into passages, linked to its reference and indexed. This engineering work is what makes the search precise." },
+      { name: "The Morched legal library", tag: "The source", text: "More than 5,000 Tunisian legal texts, from the codes to texts from the JORT, in a database updated regularly. Every answer starts here." },
+    ],
+    flow: "Question → search by meaning → retrieved texts → summary with its sources",
+    plane: { question: "ما هي شروط صحة العقد؟", writing: "Writing the summary…", vectors: "Meaning vectors", nearest: "Closest passages", split: "Splitting · indexing", docs: ["JORT", "Code of Obligations and Contracts", "Labour Code"] },
+    illustration: "Simplified illustration of the system",
+  },
   enterprise: {
     title: "A complete solution for organizations",
     intro: "A full private instance of Morched for your organization: your data stays with you, the AI provider is under your control and the interface carries your brand.",
