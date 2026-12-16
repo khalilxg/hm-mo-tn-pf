@@ -3,18 +3,20 @@
 import { ParticleTextEffect } from "./particle-text-effect"
 import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
 import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
+import { arrow, dict, type Lang } from "@/lib/i18n"
 
 // Unchanged logic: same server actions and same amount binding as before.
 const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
 
 const FLAG_RED = "#E70013" // Tunisian flag red
 
-export function HeroSection() {
+export function HeroSection({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].hero
   return (
     <>
       <div className="hero" id="hero">
         <ParticleTextEffect
-          words={["مرشد", "قانون", "تونس", "قانون"]}
+          words={t.words}
           trailColor="rgba(231, 0, 19, 0.12)"
           background={FLAG_RED}
           fontFamily='"IBM Plex Sans Arabic", Arial'
@@ -25,7 +27,7 @@ export function HeroSection() {
           <div className="wrap">
             <p>
               <span className="rule" />
-              مرشد — رفيقك الذكي لفهم القانون التونسي ومراجعته، للطلبة والباحثين والمؤسسات.
+              {t.caption}
             </p>
             <a className="by" href="https://legale.morched.tn" target="_blank" rel="noopener noreferrer">
               legale.morched.tn ↗
@@ -39,54 +41,47 @@ export function HeroSection() {
       <section>
         <div className="wrap">
           <div className="intro">
-            <h1 className="rv">المعرفة القانونية التونسية، في متناولكم خلال ثوانٍ.</h1>
+            <h1 className="rv">{t.h1}</h1>
             <div className="rv">
-              <p className="lead">
-                مرشد منصة مساعد قانوني ذكي تتيح الوصول إلى أكثر من 5000 وثيقة قانونية تونسية، وتقدّم شروحًا منظمة مع
-                مصادرها، لتسهيل المراجعة والبحث والتحضير للامتحانات.
-              </p>
+              <p className="lead">{t.lead}</p>
               <div className="actions">
                 {/* Existing subscribers see their workspace first */}
                 <a href="https://loi.morched.tn/workspace/loi" className="btn btn-primary">
-                  الدخول إلى منصتك <span className="arrow">←</span>
+                  {t.login} <span className="arrow">{arrow(lang)}</span>
                 </a>
                 {/* Paid subscription — single yearly plan (Flouci) */}
                 <form action={subscribeWithAmount}>
                   <button type="submit" className="btn btn-ghost">
-                    اشترك — 94 دينار / سنة
+                    {t.subscribe}
                   </button>
                 </form>
                 {/* Student test view — free, 10-message trial (SSO) */}
                 <form action={handleFreeStart}>
                   <button type="submit" className="btn btn-ghost">
-                    تجربة 10 رسائل مجانًا
+                    {t.trial}
                   </button>
                 </form>
               </div>
-              <p className="hint">تجربة الطلبة: 10 رسائل فقط · المشتركون: رسائل غير محدودة طوال السنة</p>
+              <p className="hint">{t.hint}</p>
               <span className="lang">
                 <i />
-                مرشد قانون بالعربية فقط · المالية وبقية المساحات بالحروف اللاتينية.
+                {t.langNote}
               </span>
             </div>
           </div>
           <div className="figures rv">
-            <div>
-              <b data-count="5000" data-prefix="+">+5000</b>
-              <span>وثيقة قانونية تونسية</span>
-            </div>
-            <div>
-              <b data-count="94">94</b>
-              <span>دينار سنويًا، رسائل غير محدودة</span>
-            </div>
-            <div>
-              <b data-count="100" data-suffix="%">100%</b>
-              <span>علامة بيضاء للمؤسسات</span>
-            </div>
-            <div>
-              <b>24/7</b>
-              <span>متاح على كل الأجهزة</span>
-            </div>
+            {t.figures.map((f) => (
+              <div key={f.label}>
+                <b
+                  {...(f.count ? { "data-count": f.count } : {})}
+                  {...(f.prefix ? { "data-prefix": f.prefix } : {})}
+                  {...(f.suffix ? { "data-suffix": f.suffix } : {})}
+                >
+                  {f.value}
+                </b>
+                <span>{f.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

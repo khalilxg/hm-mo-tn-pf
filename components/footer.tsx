@@ -4,9 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { TunisiaMotif } from "./ui/tunisia-motif"
 import { SocialLinks } from "./social-links"
+import { dict, homePath, type Lang } from "@/lib/i18n"
 import { EditeurSection, ContactInfoSection, CGVSection, PrivacyPolicySection, Divider } from "./legal-content"
 
-export function Footer() {
+export function Footer({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].footer
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
@@ -16,36 +18,33 @@ export function Footer() {
         <div className="wrap">
           <div className="cols">
             <div>
-              <a className="logo" href="#">
+              <a className="logo" href={homePath(lang)}>
                 <img src="/img/logo.png" alt="" />
-                مرشد القانوني التونسي
+                {t.brand}
               </a>
-              <p>
-                مرشد .. أول منصة للمساعد القانوني الذكي في تونس. منصة مرشد قانون تساعد طلبة الحقوق على الوصول إلى أكثر من
-                5000 وثيقة قانونية تونسية، وتسهيل المراجعة والتحضير للامتحانات.
-              </p>
-              <q>ابدأ رحلتك في إتقان القانون التونسي مع مرشد قانون</q>
-              <SocialLinks />
+              <p>{t.about}</p>
+              <q>{t.quote}</q>
+              <SocialLinks lang={lang} />
             </div>
             <div>
-              <h4>المنصة</h4>
+              <h4>{t.platform}</h4>
               <ul>
-                <li><a href="#pricing">الاشتراك</a></li>
-                <li><a href="#features">المميزات</a></li>
-                <li><a href="#enterprise">المؤسسات</a></li>
-                <li><a href="#faq">الأسئلة</a></li>
+                <li><a href="#pricing">{t.subscription}</a></li>
+                <li><a href="#features">{t.features}</a></li>
+                <li><a href="#enterprise">{t.enterprise}</a></li>
+                <li><a href="#faq">{t.questions}</a></li>
               </ul>
             </div>
             <div>
-              <h4>عن المنصة</h4>
+              <h4>{t.aboutCol}</h4>
               <ul>
-                <li><a href="#disclaimer">إخلاء المسؤولية</a></li>
-                <li><a href="#contact">اتصل بنا</a></li>
+                <li><a href="#disclaimer">{t.disclaimer}</a></li>
+                <li><a href="#contact">{t.contact}</a></li>
                 <li><a href="mailto:contact@aibc.tn" className="ltr">contact@aibc.tn</a></li>
               </ul>
             </div>
             <div>
-              <h4>قانوني</h4>
+              <h4>{t.legal}</h4>
               <ul>
                 <li>
                   <button type="button" className="linklike" onClick={() => setIsModalOpen(true)}>
@@ -59,7 +58,7 @@ export function Footer() {
           </div>
           <div className="legal">
             <span>
-              &copy; 2026 مرشد قانون. جميع الحقوق محفوظة.
+              {t.rights}
             </span>
             <a className="aibc" href="https://web.aibc.tn" target="_blank" rel="noopener noreferrer">
               <i />

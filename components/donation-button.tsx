@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
+import { usePathname } from "next/navigation"
 import { handleDonationStart } from "./hero-section-action"
+import { dict, dirOf, langFromPath, type Lang } from "@/lib/i18n"
 
 /**
  * Floating "Donate / support us" button.
@@ -23,6 +25,8 @@ const Heart = ({ className }: { className?: string }) => (
 )
 
 export function DonationButton() {
+  const lang = langFromPath(usePathname())
+  const t = dict[lang].donate
   const [open, setOpen] = useState(false)
   const [amount, setAmount] = useState(String(DEFAULT_AMOUNT))
   const [slot, setSlot] = useState<HTMLElement | null>(null)
@@ -44,8 +48,8 @@ export function DonationButton() {
   }, [open])
 
   const fab = (
-    <button type="button" onClick={() => setOpen(true)} aria-label="تبرع لدعم مرشد" className="fab don">
-      <span>تبرع</span>
+    <button type="button" onClick={() => setOpen(true)} aria-label={t.aria} className="fab don">
+      <span>{t.fab}</span>
       <Heart />
     </button>
   )
@@ -55,21 +59,18 @@ export function DonationButton() {
       {slot ? createPortal(fab, slot) : <div className="float show">{fab}</div>}
 
       {open && (
-        <div className="modal" dir="rtl" onClick={() => setOpen(false)}>
-          <div className="dlg" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="ادعم مرشد">
-            <button type="button" className="x" onClick={() => setOpen(false)} aria-label="إغلاق">
+        <div className="modal" dir={dirOf(lang)} onClick={() => setOpen(false)}>
+          <div className="dlg" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t.title}>
+            <button type="button" className="x" onClick={() => setOpen(false)} aria-label={t.close}>
               ×
             </button>
             <Heart className="heart" />
-            <h3>ادعم مرشد</h3>
-            <p>
-              دعمك يساعد على تطوير الذكاء الاصطناعي في خدمة التعليم في تونس، وإبقاء تجربة الطلبة مجانية، والاستمرار في
-              النمو لفائدة أكبر عدد ممكن من الطلبة والباحثين.
-            </p>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
 
             <form action={donateAction}>
               <label htmlFor="donation-amount" style={{ marginTop: 18 }}>
-                المبلغ (دينار تونسي)
+                {t.amount}
               </label>
               <div className="amt">
                 <input
@@ -81,7 +82,7 @@ export function DonationButton() {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ""))}
                 />
-                <span>د.ت</span>
+                <span>{t.currency}</span>
               </div>
               <div className="chips">
                 {PRESETS.map((v) => (
@@ -96,7 +97,7 @@ export function DonationButton() {
                 ))}
               </div>
               <button type="submit" disabled={numericAmount < MIN_AMOUNT} className="btn btn-primary">
-                تبرع الآن عبر Flouci
+                {t.cta}
               </button>
             </form>
           </div>
@@ -111,10 +112,24 @@ export function DonationButton() {
  * /api/flouci/verify-donation (and `?flouci=…` set by /api/flouci/verify on
  * failure) and shows a short message. Mount once near the top of the page.
  */
-export function DonationThanksBanner() {
+export function DonationThanksBanner({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].donate
   const [status, setStatus] = useState<{ kind: "donation" | "flouci"; value: string } | null>(null)
 
   useEffect(() => {
+    // The server redirects Flouci returns to "/?flouci=…" or "/?donation=…" (Arabic home).
+    // Visitors who were browsing in French or English are moved to the same message on /fr or /en.
+    const hasStatus = /[?&](donation|flouci)=/.test(window.location.search)
+    let pref: string | null = null
+    try {
+      pref = localStorage.getItem("mz-lang")
+      if (!hasStatus) localStorage.setItem("mz-lang", lang)
+    } catch {}
+    if (hasStatus && lang === "ar" && (pref === "fr" || pref === "en")) {
+      window.location.replace(`/${pref}${window.location.search}`)
+      return
+    }
+
     const params = new URLSearchParams(window.location.search)
     const donation = params.get("donation")
     const flouci = params.get("flouci")
@@ -133,14 +148,10 @@ export function DonationThanksBanner() {
   if (!status) return null
 
   const text =
-    status.kind === "donation"
-      ? status.value === "success"
-        ? "شكرًا لدعمك مرشد 💛 ساهمت في دعم الذكاء الاصطناعي من أجل التعليم والنمو في تونس."
-        : "لم تكتمل عملية التبرع. يمكنك إعادة المحاولة في أي وقت 🙏"
-      : "لم تكتمل عملية الدفع. يمكنك إعادة المحاولة أو مراسلتنا على contact@aibc.tn"
+    status.kind === "donation" ? (status.value === "success" ? t.thanks : t.failed) : t.payFailed
 
   return (
-    <div className="toast" role="status" dir="rtl">
+    <div className="toast" role="status" dir={dirOf(lang)}>
       {text}
     </div>
   )

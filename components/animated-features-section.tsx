@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useEffect, useState } from "react"
+import { dict, type Lang } from "@/lib/i18n"
 
 /** Animated gradient blobs (same keyframes/variables as ui/animated-gradient-with-svg).
  *  Random positions are picked on the client only, so server and client HTML match. */
@@ -53,56 +54,56 @@ function Card({
   )
 }
 
-export function AnimatedFeaturesSection() {
+export function AnimatedFeaturesSection({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].features
   return (
     <section className="dark">
       <span className="orb glow" data-depth="-0.18" style={{ width: 640, height: 640, top: -160, right: -220 }} aria-hidden="true" />
       <span className="orb ring" data-depth="-0.12" style={{ width: 300, height: 300, bottom: -80, left: '6%', borderColor: 'rgba(255,255,255,.08)' }} aria-hidden="true" />
       <div className="wrap">
         <div className="head rv" id="features">
-          <h2>لماذا مرشد؟ أكثر من مجرد تطبيق مراسلة.</h2>
-          <p>أداة مصممة للبحث والفهم في سياق القانون التونسي تحديدًا، على قاعدة مراجع تُحدَّث دوريًا.</p>
+          <h2>{t.title}</h2>
+          <p>{t.intro}</p>
         </div>
         <div className="bento">
           <Card className="c-big" colors={["#cc0000", "#7f1d1d"]} delay={0.1}>
-            <small>مرشد القانوني التونسي</small>
+            <small>{t.bigSmall}</small>
             <div>
-              <h3>قاعدة بيانات القانون الوطنية</h3>
-              <b>مراجع قانونية تونسية</b>
-              <p>مكتبة متخصصة تساعدك على الرجوع إلى النصوص والمراجع القانونية التونسية. تُحدَّث قاعدة البيانات دوريًا.</p>
+              <h3>{t.bigH3}</h3>
+              <b>{t.bigB}</b>
+              <p>{t.bigP}</p>
             </div>
           </Card>
           <Card className="c-wide" colors={["#262626", "#3f0d0d"]} delay={0.2}>
             <div className="vs">
-              مرشد <span className="ltr">vs ChatGPT</span>
+              {lang === "ar" ? <>مرشد <span className="ltr">vs ChatGPT</span></> : "Morched vs ChatGPT"}
             </div>
             <p style={{ color: "#fff", margin: 0, fontSize: 17 }}>
-              <span className="ltr">ChatGPT</span> يعطي إجابات قانونية عامة، بينما مرشد مصمم لمساعدتك على البحث والفهم في
-              سياق القانون التونسي.
+              <span className="ltr">ChatGPT</span> {t.vsP}
             </p>
             <div className="tags">
-              <span>مخصص للسياق القانوني التونسي</span>
-              <span>أداة تعليمية، ليست استشارة قانونية</span>
+              <span>{t.tags[0]}</span>
+              <span>{t.tags[1]}</span>
             </div>
           </Card>
           <Card colors={["#450a0a", "#991b1b"]} delay={0.3}>
-            <small>مرشد</small>
+            <small>{lang === "ar" ? "مرشد" : "Morched"}</small>
             <div>
-              <h3>الرد السريع</h3>
-              <b>فوريًا</b>
+              <h3>{t.speedH3}</h3>
+              <b>{t.speedB}</b>
             </div>
           </Card>
           <Card colors={["#171717", "#404040"]} delay={0.4}>
-            <small>مرشد</small>
+            <small>{lang === "ar" ? "مرشد" : "Morched"}</small>
             <div>
-              <h3>الدقة</h3>
-              <b>عالية</b>
+              <h3>{t.accH3}</h3>
+              <b>{t.accB}</b>
             </div>
           </Card>
           <Card className="c-full" colors={["#7f1d1d", "#cc0000"]} delay={0.5}>
             <div>
-              <b style={{ fontSize: 22 }}>المطبوعات ومراجع القانون التونسي</b>
-              <p>تُحدَّث قاعدة المعلومات دوريًا؛ تحقّق من الرائد الرسمي عند الحاجة إلى آخر تعديل.</p>
+              <b style={{ fontSize: 22 }}>{t.fullB}</b>
+              <p>{t.fullP}</p>
             </div>
             <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" strokeWidth="1.4" aria-hidden="true">
               <path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0Zm14 0-3 7a4 4 0 0 0 6 0ZM8 21h8" />

@@ -1,25 +1,16 @@
-const caps = [
-  ["نسخة خاصة كاملة", "منصة مستقلة لمؤسستكم، منفصلة عن النسخة العامة."],
-  ["نشر كصورة Docker", "تثبيت على بنيتكم التحتية أو سحابتكم الخاصة."],
-  ["نطاق DNS خاص وعلامة بيضاء 100%", "المنصة على نطاقكم وباسم مؤسستكم."],
-  ["إدارة المستخدمين والأذونات", "تحكّم في من يصل إلى ماذا داخل فرقكم."],
-  ["تكامل API وروبوت المراسلة", "اربطوا مرشد بأدواتكم وقنوات تواصلكم الداخلية."],
-  ["أمان كامل على خوادمكم", "تحكم كامل في مزود الذكاء الاصطناعي وفي مكان البيانات."],
-]
+import { dict, type Lang } from "@/lib/i18n"
 
-export function EnterpriseSection() {
+export function EnterpriseSection({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].enterprise
   return (
     <section>
       <div className="wrap">
         <div className="head rv" id="enterprise">
-          <h2>حل مؤسسي متكامل</h2>
-          <p>
-            نسخة خاصة كاملة من مرشد (Instance) لمؤسستكم: بياناتكم تبقى عندكم، ومزوّد الذكاء الاصطناعي تحت تحكّمكم،
-            والواجهة باسمكم.
-          </p>
+          <h2>{t.title}</h2>
+          <p>{t.intro}</p>
         </div>
         <div className="caps">
-          {caps.map(([t, d], i) => (
+          {t.caps.map(([t, d], i) => (
             <div className="rv" key={t} style={{ ["--d" as string]: `${i * 0.08}s` }}>
               <h3>{t}</h3>
               <p>{d}</p>

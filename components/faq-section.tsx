@@ -1,3 +1,5 @@
+import { dict, type Lang } from "@/lib/i18n"
+
 export const faqs = [
   {
     question: "ما هي منصة مرشد القانوني التونسي؟",
@@ -56,17 +58,18 @@ export const faqs = [
   },
 ]
 
-export function FAQSection() {
+export function FAQSection({ lang = "ar" }: { lang?: Lang }) {
+  const items = lang === "ar" ? faqs : dict[lang].faq.items
   return (
     <section className="stone">
       <span className="orb ring thin" data-depth="-0.12" style={{ width: 620, height: 620, bottom: -260, right: -200 }} aria-hidden="true" />
       <span className="orb dot" data-depth="-0.25" style={{ width: 8, height: 8, top: '30%', right: '46%' }} aria-hidden="true" />
       <div className="wrap faq" id="faq">
         <div className="rv">
-          <h2>أسئلة شائعة</h2>
+          <h2>{dict[lang].faq.title}</h2>
         </div>
         <div className="rv">
-          {faqs.map((f) => (
+          {items.map((f) => (
             <details key={f.question}>
               <summary>{f.question}</summary>
               <p>{f.answer}</p>

@@ -1,17 +1,21 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { dict, homePath, LANGS, type Lang } from "@/lib/i18n"
 
-const NAV = [
-  { href: "#how-it-works", label: "كيف يعمل" },
-  { href: "#features", label: "المميزات" },
-  { href: "#enterprise", label: "المؤسسات" },
-  { href: "#pricing", label: "الأسعار" },
-  { href: "#faq", label: "الأسئلة" },
-  { href: "#contact", label: "اتصل بنا" },
-]
+const LANG_LABEL: Record<Lang, string> = { ar: "ع", fr: "FR", en: "EN" }
 
-export function Header() {
+export function Header({ lang = "ar" }: { lang?: Lang }) {
+  const t = dict[lang].nav
+  const NAV = [
+    { href: "#how-it-works", label: t.how },
+    { href: "#features", label: t.features },
+    { href: "#enterprise", label: t.enterprise },
+    { href: "#pricing", label: t.pricing },
+    { href: "#faq", label: t.faq },
+    { href: "#contact", label: t.contact },
+  ]
   const headerRef = useRef<HTMLElement>(null)
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -56,20 +60,37 @@ export function Header() {
       style={{ top: offset }}
     >
       <div className="wrap">
-        <a className="logo" href="#">
+        <a className="logo" href={homePath(lang)}>
           <img src="/img/logo.png" alt="" />
-          مرشد
+          {lang === "ar" ? "مرشد" : "Morched"}
         </a>
-        <nav>
+        <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : lang === "fr" ? "Navigation principale" : "Main navigation"}>
           {NAV.map((n) => (
             <a key={n.href} href={n.href}>
               {n.label}
             </a>
           ))}
         </nav>
-        <a className="cta" href="https://loi.morched.tn/workspace/loi">
-          الدخول إلى منصتك
-        </a>
+        <div className="top-end">
+          <div className="langs" role="navigation" aria-label="Language">
+            {LANGS.map((l) => (
+              <Link
+                key={l}
+                href={homePath(l)}
+                hrefLang={l}
+                lang={l}
+                className={l === lang ? "on" : ""}
+                aria-current={l === lang ? "page" : undefined}
+                title={dict[l].langName}
+              >
+                {LANG_LABEL[l]}
+              </Link>
+            ))}
+          </div>
+          <a className="cta" href="https://loi.morched.tn/workspace/loi">
+            {t.login}
+          </a>
+        </div>
       </div>
     </header>
   )

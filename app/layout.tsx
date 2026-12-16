@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import "./morched-theme.css"
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google"
+import { headers } from "next/headers"
 import ClientLayout from "./ClientLayout"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -99,8 +100,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const lang = headers().get("x-mz-lang") ?? "ar"
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
