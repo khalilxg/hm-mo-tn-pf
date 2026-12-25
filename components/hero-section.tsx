@@ -5,6 +5,7 @@ import { TunisianSkyline } from "./tunisian-skyline"
 import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
 import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 import { arrow, dict, type Lang } from "@/lib/i18n"
+import { WORKSPACE_LINK } from "@/lib/bot-config"
 
 // Unchanged logic: same server actions and same amount binding as before.
 const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
@@ -48,7 +49,7 @@ export function HeroSection({ lang = "ar" }: { lang?: Lang }) {
               <p className="lead">{t.lead}</p>
               <div className="actions">
                 {/* Existing subscribers see their workspace first */}
-                <a href="https://loi.morched.tn/workspace/loi" className="btn btn-primary">
+                <a href={WORKSPACE_LINK} className="btn btn-primary">
                   {t.login} <span className="arrow">{arrow(lang)}</span>
                 </a>
                 {/* Paid subscription — single yearly plan (Flouci) */}

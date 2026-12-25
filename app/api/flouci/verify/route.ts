@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const FLOUCI_BASE = "https://developers.flouci.com/api/v2";
-const BOT_API_URL = "https://loi.morched.tn/api/v1";
-const BOT_URL = "https://loi.morched.tn";
-const WORKSPACE = "loi";
+import {
+  BOT_API_URL,
+  BOT_URL,
+  BOT_WORKSPACE as WORKSPACE,
+  WORKSPACE_PATH,
+  getBotApiKey,
+} from "@/lib/bot-config";
 const SHOP_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 
 /**
@@ -78,7 +82,7 @@ export async function GET(req: NextRequest) {
     // 2. Payment confirmed — provision bot user
     const rand = Math.random().toString(36).slice(2, 10);
     const username = `p${rand}`; // 9 chars, well under 15 char limit
-    const API_KEY = process.env.BOTAPI;
+    const API_KEY = getBotApiKey();
 
     const userRes = await fetch(`${BOT_API_URL}/admin/users/new`, {
       method: "POST",
@@ -126,7 +130,7 @@ export async function GET(req: NextRequest) {
     const { token: ssoToken } = await tokenRes.json();
 
     return NextResponse.redirect(
-      `${BOT_URL}/sso/simple?token=${ssoToken}&redirectTo=/workspace/${WORKSPACE}`
+      `${BOT_URL}/sso/simple?token=${ssoToken}&redirectTo=${WORKSPACE_PATH}`
     );
   } catch (err) {
     console.error("Flouci verify route error:", err);

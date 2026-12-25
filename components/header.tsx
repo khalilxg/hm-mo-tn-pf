@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { dict, homePath, LANGS, type Lang } from "@/lib/i18n"
+import { WORKSPACE_LINK } from "@/lib/bot-config"
 
 const LANG_LABEL: Record<Lang, string> = { ar: "ع", fr: "FR", en: "EN" }
 
@@ -85,7 +86,7 @@ export function Header({ lang = "ar" }: { lang?: Lang }) {
               </a>
             ))}
           </div>
-          <a className="cta" href="https://loi.morched.tn/workspace/loi">
+          <a className="cta" href={WORKSPACE_LINK}>
             {t.login}
           </a>
         </div>

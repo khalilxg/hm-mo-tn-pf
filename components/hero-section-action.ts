@@ -3,16 +3,18 @@
 import { redirect } from 'next/navigation'
 import { SUBSCRIPTION_PRICE_MILLIMES } from '@/lib/pricing'
 
-const BOT_API_URL = "https://loi.morched.tn/api/v1";
-const BOT_URL = "https://loi.morched.tn";
-const WORKSPACE = "loi";
+import {
+  BOT_API_URL,
+  BOT_URL,
+  BOT_WORKSPACE as WORKSPACE,
+  WORKSPACE_PATH,
+  ENTERPRISE_URL,
+  getBotApiKey,
+} from '@/lib/bot-config'
 const FLOUCI_BASE = "https://developers.flouci.com/api/v2";
 
-// The "bigger" Morched platform that hosts every enterprise workspace, not
-// just the "loi" (student) one. If enterprise clients get their own
-// dedicated domain/URL, set NEXT_PUBLIC_ENTERPRISE_URL in your .env and this
-// will be used instead of the fallback below.
-const ENTERPRISE_URL = process.env.NEXT_PUBLIC_ENTERPRISE_URL || BOT_URL;
+// ENTERPRISE_URL (NEXT_PUBLIC_ENTERPRISE_URL, default BOT_URL) is the platform
+// that hosts every enterprise workspace — see lib/bot-config.ts.
 
 // NOTE: a 'use server' file may only export async functions — that's why
 // the price constants live in @/lib/pricing instead of being exported here.
@@ -26,7 +28,7 @@ function shortId() {
 // button and, conceptually, the quick-test chat bubble in the corner.
 
 export async function handleFreeStart() {
-  const API_KEY = process.env.BOTAPI;
+  const API_KEY = getBotApiKey();
   const username = `f_${shortId()}`; // "f_xxxxxxxx" = 10 chars
 
   try {
@@ -58,7 +60,7 @@ export async function handleFreeStart() {
     });
 
     const { token } = await tokenRes.json();
-    redirect(`${BOT_URL}/sso/simple?token=${token}&redirectTo=/workspace/${WORKSPACE}`);
+    redirect(`${BOT_URL}/sso/simple?token=${token}&redirectTo=${WORKSPACE_PATH}`);
   } catch (error: any) {
     if (error.message === "NEXT_REDIRECT") throw error;
     console.error("Free SSO flow failed:", error);
@@ -79,7 +81,7 @@ export async function handleFreeStart() {
 // ENTERPRISE_URL above. Right now it falls back to the same BOT_URL.
 
 export async function handleEnterpriseStart() {
-  const API_KEY = process.env.BOTAPI;
+  const API_KEY = getBotApiKey();
   const username = `e_${shortId()}`; // "e_xxxxxxxx" = 10 chars
 
   try {
