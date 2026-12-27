@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "framer-motion"
 import { Download, X, Share, SquarePlus, Smartphone } from "lucide-react"
 
@@ -43,6 +44,8 @@ export function PWAInstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [showIOSHint, setShowIOSHint] = useState(false)
   const [visible, setVisible] = useState(false)
+  // Nothing may cover the order page of a shop: its own banner is at the top, its payment button below.
+  const isPaying = /^\/boutiques\/./.test(usePathname() ?? "")
 
   useEffect(() => {
     if (isStandalone() || wasRecentlyDismissed()) return
@@ -97,14 +100,14 @@ export function PWAInstallPrompt() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !isPaying && (
         <motion.div
           dir="rtl"
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
+          initial={{ opacity: 0, y: -40, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 40, scale: 0.95 }}
+          exit={{ opacity: 0, y: -40, scale: 0.95 }}
           transition={{ type: "spring", stiffness: 300, damping: 26 }}
-          className="fixed z-[100] bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+          className="fixed z-[100] top-[88px] inset-x-4 mx-auto max-w-sm"
         >
           <div className="relative">
             {/* Pulsing attention glow behind the card */}
