@@ -1,6 +1,7 @@
+import { createHash, randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-
-const FLOUCI_BASE = "https://developers.flouci.com/api/v2";
+import { isPaymentId, readPayment } from "@/lib/flouci";
+import { SUBSCRIPTION_PRICE_MILLIMES, SUBSCRIPTION_TRACKING } from "@/lib/pricing";
 import {
   BOT_API_URL,
   BOT_URL,
@@ -16,72 +17,42 @@ const SHOP_URL = process.env.NEXT_PUBLIC_BASE_URL!;
  * Flouci appends ?payment_id=<ID> to BOTH success_link and fail_link.
  * We ALWAYS verify the real status via the API — never trust the redirect path.
  *
- * Flouci verify_payment response shape (from docs):
- * {
- *   "success": true,          ← top-level boolean
- *   "result": {
- *     "type": "wallet",
- *     "amount": 1250,
- *     "status": "SUCCESS",    ← "SUCCESS" | "PENDING" | "EXPIRED" | "FAILURE"
- *     "details": { ... },
- *     "developer_tracking_id": "..."
- *   },
- *   "status_code": 200,
- *   "name": "developers",
- *   "code": 0,
- *   "version": "2.0.0"
- * }
- *
- * A payment is confirmed only when BOTH:
- *   verifyData.success === true  AND  verifyData.result.status === "SUCCESS"
+ * Access is given only when Flouci says all three: the payment succeeded, it was started by our subscribe
+ * button (tracking id "order_…", so a donation or a shop licence does not count), and the full price was paid.
+ * The account name comes from the payment id: opening the same link twice leads to the same account.
  */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const paymentId = searchParams.get("payment_id");
 
-  if (!paymentId) {
+  if (!isPaymentId(paymentId)) {
     console.error("Flouci verify: no payment_id in query string");
     return NextResponse.redirect(`${SHOP_URL}/?flouci=error`);
   }
 
   try {
     // 1. Verify real payment status from Flouci
-    const verifyRes = await fetch(
-      `${FLOUCI_BASE}/verify_payment/${paymentId}`,
-      {
-        method: "GET",
-        headers: {
-          // Docs: Bearer <APP_PUBLIC>:<APP_SECRET>
-          Authorization: `Bearer ${process.env.FLOUCI_PUBLIC_KEY}:${process.env.FLOUCI_SECRET_KEY}`,
-        },
-        cache: "no-store",
-      }
-    );
+    const payment = await readPayment(paymentId);
 
-    const verifyData = await verifyRes.json();
-    console.log(`Flouci verify [${paymentId}]:`, JSON.stringify(verifyData));
-
-    // Docs: check top-level "success" FIRST, then "result.status"
-    if (verifyData.success !== true) {
-      console.warn("Flouci verify: success=false", verifyData);
+    if (!payment || payment.status === "FAILURE") {
       return NextResponse.redirect(`${SHOP_URL}/?flouci=failed`);
     }
 
-    const status = verifyData.result?.status;
-
-    if (status !== "SUCCESS") {
-      console.warn(`Flouci verify: status=${status}`);
-      // PENDING / EXPIRED → treat as cancelled (user backed out or timed out)
-      // FAILURE → hard payment failure
-      if (status === "FAILURE") {
-        return NextResponse.redirect(`${SHOP_URL}/?flouci=failed`);
-      }
+    // PENDING / EXPIRED → the buyer backed out or timed out
+    if (payment.status !== "SUCCESS") {
       return NextResponse.redirect(`${SHOP_URL}/?flouci=cancelled`);
     }
 
+    if (
+      !payment.tracking.startsWith(SUBSCRIPTION_TRACKING) ||
+      payment.amount < Number(SUBSCRIPTION_PRICE_MILLIMES)
+    ) {
+      console.warn("Flouci verify: this payment is not a full subscription", payment.tracking, payment.amount);
+      return NextResponse.redirect(`${SHOP_URL}/?flouci=failed`);
+    }
+
     // 2. Payment confirmed — provision bot user
-    const rand = Math.random().toString(36).slice(2, 10);
-    const username = `p${rand}`; // 9 chars, well under 15 char limit
+    const username = `p${createHash("sha256").update(paymentId).digest("hex").slice(0, 13)}`; // 14 chars, under the 15 limit
     const API_KEY = getBotApiKey();
 
     const userRes = await fetch(`${BOT_API_URL}/admin/users/new`, {
@@ -92,13 +63,13 @@ export async function GET(req: NextRequest) {
       },
       body: JSON.stringify({
         username,
-        password: `Pp${Math.random().toString(36).slice(2, 10)}!`,
+        password: `Pp1${randomBytes(18).toString("base64url")}!`,
         role: "default",
       }),
     });
 
     const userData = await userRes.json();
-    const userId = userData.user?.id;
+    const userId = userData.user?.id ?? (await findUserId(username, API_KEY));
 
     if (!userId) {
       console.error("Bot user creation failed:", userData);
@@ -136,4 +107,14 @@ export async function GET(req: NextRequest) {
     console.error("Flouci verify route error:", err);
     return NextResponse.redirect(`${SHOP_URL}/?flouci=error`);
   }
+}
+
+/** The account made when this payment was first used, if there is one. */
+async function findUserId(username: string, apiKey: string): Promise<number | undefined> {
+  const res = await fetch(`${BOT_API_URL}/admin/users`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+    cache: "no-store",
+  });
+  const data = await res.json();
+  return data.users?.find((user: { id: number; username: string }) => user.username === username)?.id;
 }

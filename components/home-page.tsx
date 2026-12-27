@@ -5,6 +5,7 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { AnimatedFeaturesSection } from "@/components/animated-features-section"
 import { EnterpriseSection } from "@/components/enterprise-section"
 import { DisclaimerSection } from "@/components/disclaimer-section"
+import { ShopsSection } from "@/components/shops-section"
 import { PricingSection } from "@/components/pricing-section"
 import { FAQSection } from "@/components/faq-section"
 import { AnimatedCTASection } from "@/components/animated-cta-section"
@@ -41,6 +42,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <ArchitectureSection lang={lang} />
         <ParallaxBand src="/img/trails.jpg" width={1400} height={1400} speed={0.2} kicker={b[1].kicker} title={band(1)} />
         <EnterpriseSection lang={lang} />
+        <ShopsSection lang={lang} />
         <DisclaimerSection lang={lang} />
         <PricingSection lang={lang} />
         <ParallaxBand src="/img/blocks.jpg" width={1400} height={900} light kicker={b[2].kicker} title={band(2)} />

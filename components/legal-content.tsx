@@ -76,7 +76,8 @@ export function CGVSection() {
         <ul className="list-disc list-inside space-y-1 mt-1">
           <li>des outils logiciels accessibles via navigateur web ou application mobile ;</li>
           <li>des fonctionnalités basées sur l'intelligence artificielle ;</li>
-          <li>des services numériques à usage ponctuel ou annuel.</li>
+          <li>des services numériques à usage ponctuel ou annuel ;</li>
+          <li>des licences de boutique en ligne sur ltd.morched.tn, vendues au nombre de jours.</li>
         </ul>
         <p className="mt-1">Les fonctionnalités peuvent évoluer à tout moment afin d'améliorer les services proposés.</p>
       </SubSection>

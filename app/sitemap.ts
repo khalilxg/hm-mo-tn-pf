@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/`, lastModified: now, changeFrequency: "weekly", priority: 1, alternates: homeAlternates },
     { url: `${SITE}/fr`, lastModified: now, changeFrequency: "weekly", priority: 0.9, alternates: homeAlternates },
     { url: `${SITE}/en`, lastModified: now, changeFrequency: "weekly", priority: 0.9, alternates: homeAlternates },
+    { url: `${SITE}/boutiques`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/cgv`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/mentions-legales`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/politique-de-confidentialite`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

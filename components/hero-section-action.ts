@@ -1,7 +1,8 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { SUBSCRIPTION_PRICE_MILLIMES } from '@/lib/pricing'
+import { createPayment } from '@/lib/flouci'
+import { DONATION_TRACKING, SUBSCRIPTION_PRICE_MILLIMES, SUBSCRIPTION_TRACKING } from '@/lib/pricing'
 
 import {
   BOT_API_URL,
@@ -11,7 +12,6 @@ import {
   ENTERPRISE_URL,
   getBotApiKey,
 } from '@/lib/bot-config'
-const FLOUCI_BASE = "https://developers.flouci.com/api/v2";
 
 // ENTERPRISE_URL (NEXT_PUBLIC_ENTERPRISE_URL, default BOT_URL) is the platform
 // that hosts every enterprise workspace — see lib/bot-config.ts.
@@ -131,83 +131,40 @@ export async function handleEnterpriseStart() {
 
 export async function handleDonationStart(amount: string) {
   const shopUrl = process.env.NEXT_PUBLIC_BASE_URL!;
+  const millimes = Number(amount);
 
   try {
-    const res = await fetch(`${FLOUCI_BASE}/generate_payment`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.FLOUCI_PUBLIC_KEY}:${process.env.FLOUCI_SECRET_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        amount,
-        accept_card: true,
-        success_link: `${shopUrl}/api/flouci/verify-donation`,
-        fail_link: `${shopUrl}/api/flouci/verify-donation`,
-        developer_tracking_id: `donation_${shortId()}`,
-      }),
-      cache: "no-store",
-    });
-
-    const data = await res.json();
-    console.log("Flouci donation generate_payment response:", JSON.stringify(data));
-
-    if (!data.result?.success || !data.result?.link) {
-      throw new Error(`Flouci donation generate_payment failed: ${JSON.stringify(data)}`);
+    if (!Number.isInteger(millimes) || millimes < 1000 || millimes > 10_000_000) {
+      throw new Error("invalid donation amount");
     }
 
-    redirect(data.result.link);
+    const { link } = await createPayment(millimes, `${shopUrl}/api/flouci/verify-donation`, `${DONATION_TRACKING}${shortId()}`);
+
+    redirect(link);
   } catch (error: any) {
     if (error.message === "NEXT_REDIRECT") throw error;
     console.error("Flouci donation redirect failed:", error);
-    redirect(`${process.env.NEXT_PUBLIC_BASE_URL!}/?donation=error`);
+    redirect(`${shopUrl}/?donation=error`);
   }
 }
 
-// `amount` is bound in first via `handleFlouciStart.bind(null, "94000")` from
-// a <form action={...}>, so every subscribe button can charge the right
-// amount instead of a single hard-coded value.
+// The price is always the one of lib/pricing.ts: whatever the browser sends is ignored, because a buyer can
+// change it. Flouci sends the buyer back to the verify route, which asks Flouci what was really paid.
 
-export async function handleFlouciStart(amount: string = SUBSCRIPTION_PRICE_MILLIMES) {
+export async function handleFlouciStart() {
   const shopUrl = process.env.NEXT_PUBLIC_BASE_URL!;
 
   try {
-    // Docs: POST /api/v2/generate_payment
-    // Auth: Bearer <PUBLIC_KEY>:<PRIVATE_KEY>
-    // Amount: in millimes (e.g. 94000 = 94 TND)
-    //
-    // CRITICAL: Both success_link and fail_link point to the SAME verify route.
-    // Flouci appends ?payment_id=<ID> to whichever link it redirects to.
-    // The verify route calls the Flouci API to check the REAL status —
-    // never trust which link Flouci chose to redirect to.
-    const res = await fetch(`${FLOUCI_BASE}/generate_payment`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.FLOUCI_PUBLIC_KEY}:${process.env.FLOUCI_SECRET_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        amount,
-        accept_card: true,
-        success_link: `${shopUrl}/api/flouci/verify`,    // Flouci appends ?payment_id=xxx
-        fail_link: `${shopUrl}/api/flouci/verify`,       // same — we verify server-side
-        developer_tracking_id: `order_${shortId()}`,
-      }),
-      cache: "no-store",
-    });
+    const { link } = await createPayment(
+      Number(SUBSCRIPTION_PRICE_MILLIMES),
+      `${shopUrl}/api/flouci/verify`,
+      `${SUBSCRIPTION_TRACKING}${shortId()}`,
+    );
 
-    const data = await res.json();
-    console.log("Flouci generate_payment response:", JSON.stringify(data));
-
-    // Docs success shape: { result: { success: true, payment_id: "...", link: "..." } }
-    if (!data.result?.success || !data.result?.link) {
-      throw new Error(`Flouci generate_payment failed: ${JSON.stringify(data)}`);
-    }
-
-    redirect(data.result.link);
+    redirect(link);
   } catch (error: any) {
     if (error.message === "NEXT_REDIRECT") throw error;
     console.error("Flouci redirect failed:", error);
-    redirect(`${process.env.NEXT_PUBLIC_BASE_URL!}/?flouci=error`);
+    redirect(`${shopUrl}/?flouci=error`);
   }
 }

@@ -33,6 +33,7 @@ export function Footer({ lang = "ar" }: { lang?: Lang }) {
                 <li><a href="#features">{t.features}</a></li>
                 <li><a href="#enterprise">{t.enterprise}</a></li>
                 <li><a href="#faq">{t.questions}</a></li>
+                <li><Link href="/boutiques" className="ltr">ltd.morched.tn</Link></li>
               </ul>
             </div>
             <div>

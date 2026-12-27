@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react"
 import { BackgroundPaths } from "./ui/floating-paths"
 import { handleFlouciStart } from "./hero-section-action"
-import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 import { arrow, dict, type Lang } from "@/lib/i18n"
 
-// Unchanged logic: same Flouci action and amount.
-const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
+// The price is fixed on the server (lib/pricing.ts).
+const subscribeWithAmount = handleFlouciStart
 
 export function AnimatedCTASection({ lang = "ar" }: { lang?: Lang }) {
   const t = dict[lang].cta

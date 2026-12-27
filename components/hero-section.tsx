@@ -3,12 +3,11 @@
 import { ParticleTextEffect } from "./particle-text-effect"
 import { TunisianSkyline } from "./tunisian-skyline"
 import { handleFreeStart, handleFlouciStart } from "./hero-section-action"
-import { SUBSCRIPTION_PRICE_MILLIMES } from "@/lib/pricing"
 import { arrow, dict, type Lang } from "@/lib/i18n"
 import { WORKSPACE_LINK } from "@/lib/bot-config"
 
 // Unchanged logic: same server actions and same amount binding as before.
-const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
+const subscribeWithAmount = handleFlouciStart
 
 const FLAG_RED = "#E70013" // Tunisian flag red
 

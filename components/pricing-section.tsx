@@ -1,11 +1,11 @@
 "use client"
 
 import { handleFlouciStart, handleFreeStart } from "./hero-section-action"
-import { SUBSCRIPTION_PRICE_MILLIMES, SUBSCRIPTION_PRICE_TND } from "@/lib/pricing"
+import { SUBSCRIPTION_PRICE_TND } from "@/lib/pricing"
 import { arrow, dict, type Lang } from "@/lib/i18n"
 
-// Unchanged logic: Flouci payment with the 94 DT amount bound in.
-const subscribeWithAmount = handleFlouciStart.bind(null, SUBSCRIPTION_PRICE_MILLIMES)
+// The price is fixed on the server (lib/pricing.ts).
+const subscribeWithAmount = handleFlouciStart
 
 const mailto = (subject: string) => `mailto:contact@aibc.tn?subject=${encodeURIComponent(subject)}`
 const REFUND_SUBJECT: Record<Lang, string> = { ar: "طلب استرجاع المبلغ", fr: "Demande de remboursement", en: "Refund request" }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isPaymentId, readPayment } from "@/lib/flouci";
+import { DONATION_TRACKING } from "@/lib/pricing";
 
-const FLOUCI_BASE = "https://developers.flouci.com/api/v2";
 const SHOP_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 
 /**
@@ -16,37 +17,19 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const paymentId = searchParams.get("payment_id");
 
-  if (!paymentId) {
+  if (!isPaymentId(paymentId)) {
     console.error("Donation verify: no payment_id in query string");
     return NextResponse.redirect(`${SHOP_URL}/?donation=error`);
   }
 
   try {
-    const verifyRes = await fetch(
-      `${FLOUCI_BASE}/verify_payment/${paymentId}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${process.env.FLOUCI_PUBLIC_KEY}:${process.env.FLOUCI_SECRET_KEY}`,
-        },
-        cache: "no-store",
-      }
-    );
+    const payment = await readPayment(paymentId);
 
-    const verifyData = await verifyRes.json();
-    console.log(`Donation verify [${paymentId}]:`, JSON.stringify(verifyData));
-
-    if (verifyData.success !== true) {
-      console.warn("Donation verify: success=false", verifyData);
+    if (!payment || payment.status === "FAILURE" || !payment.tracking.startsWith(DONATION_TRACKING)) {
       return NextResponse.redirect(`${SHOP_URL}/?donation=failed`);
     }
 
-    const status = verifyData.result?.status;
-
-    if (status !== "SUCCESS") {
-      if (status === "FAILURE") {
-        return NextResponse.redirect(`${SHOP_URL}/?donation=failed`);
-      }
+    if (payment.status !== "SUCCESS") {
       return NextResponse.redirect(`${SHOP_URL}/?donation=cancelled`);
     }
 

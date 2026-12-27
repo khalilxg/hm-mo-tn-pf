@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server"
  * right <html lang dir> on the server: Arabic (rtl) on "/", French on /fr and the
  * French legal pages, English on /en.
  */
-const FRENCH_PAGES = ["/cgv", "/mentions-legales", "/politique-de-confidentialite"]
+const FRENCH_PAGES = ["/boutiques", "/cgv", "/mentions-legales", "/politique-de-confidentialite"]
 
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname
