@@ -1,0 +1,24 @@
+.mz.order { min-height: 100vh; background: var(--stone); }
+.mz.order .order-clone { display: block; padding: 11px 16px; background: var(--ink); color: #fff; text-align: center; font-size: 15px; text-decoration: none; }
+.mz.order .order-clone span { display: inline-block; margin-left: 8px; font-weight: 700; text-decoration: underline; }
+.mz.order main { width: min(480px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+.mz.order main .logo { margin-bottom: 20px; }
+.mz.order .order-card { padding: 28px 26px; background: var(--paper); border: 1px solid var(--line); }
+.mz.order .order-card h1 { margin: 0 0 8px; font-size: 27px; line-height: 1.2; }
+.mz.order .order-card p { margin: 0; }
+.mz.order form { display: block; }
+.mz.order .order-card label, .mz.order .order-card .label { display: block; margin: 18px 0 6px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.mz.order .order-card label small { font-weight: 400; color: #555; }
+.mz.order .order-card input { width: 100%; min-height: 50px; padding: 8px 14px; border: 1px solid #77777c; background: #fff; color: inherit; font: inherit; }
+.mz.order .order-card .shop { padding: 12px 14px; border: 1px solid var(--line); background: #e8e8ea; color: #5b5b60; overflow-wrap: anywhere; user-select: none; pointer-events: none; }
+.mz.order .order-card .total { margin: 20px 0 12px; font-size: 19px; }
+.mz.order .order-card .btn { width: 100%; justify-content: center; }
+.mz.order .order-card .btn[disabled] { opacity: .6; cursor: wait; }
+.mz.order .order-card .hint { margin-top: 8px; font-size: 14px; color: #555; }
+.mz.order .order-card .btn + .hint, .mz.order .order-card form + .hint { margin-top: 16px; }
+.mz.order .order-card .hint a { text-decoration: underline; }
+.mz.order .order-card .error { margin-top: 14px; padding: 10px 14px; background: #fdecec; color: #8a1c1c; font-size: 15px; }
+.mz.order .order-card input:focus-visible, .mz.order a:focus-visible, .mz.order .order-card .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* The donation button would cover the payment button. */
+body:has(.mz.order) .mz-portal .float { display: none; }

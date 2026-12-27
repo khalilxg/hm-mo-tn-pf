@@ -5,7 +5,7 @@ import { LTD_URL } from "@/components/shops-section"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/boutiques" },
-  title: "Licence de boutique en ligne - ltd.morched.tn",
+  title: "Abonnement de boutique en ligne - ltd.morched.tn",
   description: "La licence de boutique en ligne de ltd.morched.tn, vendue par AIBC SARL et payée avec Flouci.",
 }
 
@@ -17,7 +17,7 @@ export default function ShopLicencePage() {
         <Link href="/fr" className="text-red-800 underline text-sm">
           ← Retour à l'accueil
         </Link>
-        <h1 className="text-2xl font-bold text-red-950">Licence de boutique en ligne</h1>
+        <h1 className="text-2xl font-bold text-red-950">Abonnement de boutique en ligne</h1>
         <Section title="Le service">
           <p>
             <strong>ltd.morched.tn</strong> crée la boutique en ligne d'une entreprise : site, caisse, commandes et
