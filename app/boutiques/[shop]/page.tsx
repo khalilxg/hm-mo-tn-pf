@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { LTD_URL } from "@/components/shops-section"
 import { readShop, isShopName } from "@/lib/gateway"
@@ -46,10 +45,11 @@ export default async function ShopOrderPage({ params, searchParams }: Props) {
         Envie d’une autre boutique ? <span>Créer la mienne</span>
       </a>
       <main>
-        <Link className="logo" href="/fr">
+        {/* The logo is not a link, so that the buyer stays on the payment. To delete: <Link className="logo" href="/fr"> */}
+        <div className="logo">
           <img src="/img/logo.png" alt="" />
           Morched
-        </Link>
+        </div>
         <div className="order-card">
           {ready === null ? (
             <>
@@ -80,7 +80,8 @@ export default async function ShopOrderPage({ params, searchParams }: Props) {
           )}
           <p className="hint">
             Abonnement de boutique en ligne, service ltd.morched.tn. Vendeur : AIBC SARL. Paiement sécurisé par Flouci.{" "}
-            <Link href="/boutiques">En savoir plus</Link> · <Link href="/cgv">Conditions de vente</Link>
+            {/* To delete: <Link href="/boutiques">En savoir plus</Link> */}
+            <a href="/cgv" target="_blank" rel="noopener">Conditions de vente</a>
           </p>
         </div>
       </main>
